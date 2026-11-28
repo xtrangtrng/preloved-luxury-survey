@@ -126,6 +126,9 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;
 .brow .track i{display:block;height:100%;background:var(--pick);border-radius:999px}
 .brow b{font-family:"Bodoni Moda",serif;text-align:right;font-variant-numeric:tabular-nums}
 .res-text .haul{justify-content:flex-start;margin:14px 0 0}
+.gsw{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.gsw button{font:500 15px Jost,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.gsw button[aria-pressed=true]{background:var(--pick);color:var(--pickInk);border-color:var(--pick)}
 .res-text .haul{gap:6px}
 .res-text .haul svg{width:36px;height:36px;padding:4px}
 @media (max-width:760px){.res-grid{grid-template-columns:1fr}}
@@ -266,7 +269,7 @@ const QSTEPS=STEPS.filter(s=>s.k==="q");
 const ALLQ=QSTEPS.flatMap(s=>s.qs);
 const NQ=QSTEPS.length;
 const IDX=k=>STEPS.findIndex(s=>s.k===k);
-let lang="vi",step=0,ans={},agreed=false,status="",already=false,owner=false,db=null,uid=null,code="",panel=null,popId="";
+let figG="",lang="vi",step=0,ans={},agreed=false,status="",already=false,owner=false,db=null,uid=null,code="",panel=null,popId="";
 const view=document.getElementById("view");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tx=k=>T[lang][k];
@@ -326,52 +329,60 @@ const avg=cs=>{const v=cs.map(c=>c==="SC4"?8-(+ans[c]):+ans[c]).filter(x=>x>0);r
 function scores(){return{green:avg(["GCV1","GCV2","GCV3","GCV4","GCV5","GCV6","GSI1","GSI2","GSI3"]),status:avg(["SC1","SC2","SC3","SC4","SC5","PSV1","PSV2","PSV3","PSV4"]),value:avg(["VC1","VC2","VC3","VC4"]),risk:avg(["AR1","AR2","AR3","AR4"])}}
 const pkey=s=>s.green>4?(s.status>4?"icon":"minimal"):(s.status>4?"star":"hunter");
 const fmt=x=>lang==="vi"?x.toFixed(1).replace(".",","):x.toFixed(1);
-function figure(k){
-const O="#4a2a33",SK="#ffe1d3",p=PER[k].pal;
+function figure(k,g){
+const O="#4a2a33",SK="#ffe1d3",p=PER[k].pal,M=g==="m";
 const sh=(d,f)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
 const limb=(d,c,w)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="${SK}" stroke="${O}" stroke-width="2.5"/>`;
 const use=(id,x,y,w)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
 const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#e8c27a"/>`;
 const shoes=(c,r)=>`<ellipse cx="135" cy="303" rx="${r}" ry="7" fill="${c}" stroke="${O}" stroke-width="2.5"/><ellipse cx="165" cy="303" rx="${r}" ry="7" fill="${c}" stroke="${O}" stroke-width="2.5"/>`;
+const sneakers=`<ellipse cx="135" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="165" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M122 306H148M152 306H178" stroke="${O}" stroke-width="1.5"/>`;
 const legs=limb("M137 272L137 296",SK,12)+limb("M163 272L163 296",SK,12);
+const pants=c=>sh("M120 234L180 234L188 298L156 298L150 262L144 298L112 298Z",c);
+const arms=c=>limb("M116 196Q100 222 108 244",c,15)+hand(108,248)+limb("M184 196Q200 222 194 242",c,15)+hand(194,246);
+const jacket=(c,len)=>sh(`M118 184Q132 178 140 180L148 214L144 ${len}L110 ${len-4}L110 200Z`,c)+sh(`M182 184Q168 178 160 180L152 214L156 ${len}L190 ${len-4}L190 200Z`,c);
 const face=`<ellipse cx="150" cy="128" rx="64" ry="58" fill="${SK}" stroke="${O}" stroke-width="2.5"/><ellipse cx="126" cy="140" rx="10" ry="13" fill="${O}"/><ellipse cx="174" cy="140" rx="10" ry="13" fill="${O}"/><circle cx="122" cy="134" r="4" fill="#fff"/><circle cx="170" cy="134" r="4" fill="#fff"/><circle cx="129" cy="145" r="2" fill="#fff"/><circle cx="177" cy="145" r="2" fill="#fff"/><ellipse cx="107" cy="159" rx="10" ry="5.5" fill="#f59aaa" opacity=".6"/><ellipse cx="193" cy="159" rx="10" ry="5.5" fill="#f59aaa" opacity=".6"/><path d="M143 160q3.5 4 7 0q3.5 4 7 0" fill="none" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`;
 const capBangs=sh("M86 120Q88 62 150 60Q212 62 214 120Q200 96 178 92Q162 108 150 92Q138 108 122 92Q100 96 86 120Z",p.hair);
 const backHair=`<ellipse cx="150" cy="122" rx="70" ry="64" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`;
+const backShort=`<ellipse cx="150" cy="116" rx="67" ry="60" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`;
 const BG={icon:"#e7f1e3",minimal:"#f3eee3",star:"#f8e2e8",hunter:"#e6edf6"}[k];
 let back="",body="",front="",top="",held="";
 if(k==="icon"){
-back=`<circle cx="150" cy="56" r="22" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`+backHair;
+if(M){back=backShort;front=sh("M86 116Q86 58 150 56Q214 58 214 116Q206 92 186 84Q150 104 110 88Q94 96 86 116Z",p.hair);
+body=shoes("#8a5529",14)+pants(p.main2)+sh("M124 184L176 184L176 242L124 242Z","#fffaf3")+jacket(p.main,272)+sh("M110 226L190 226L190 236L110 236Z",p.main2)+`<path d="M150 184V242" stroke="${O}" stroke-width="1.5"/>`+arms(p.main)}
+else{back=`<circle cx="150" cy="56" r="22" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`+backHair;front=capBangs;
 body=legs+shoes(p.shoe,13)+sh("M120 184Q150 176 180 184L198 270Q150 282 102 270Z",p.main)+sh("M136 182L150 206L164 182Z","#fffaf3")+sh("M112 226Q150 234 188 226L190 238Q150 246 110 238Z",p.main2)+`<rect x="144" y="228" width="12" height="11" rx="2" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/>`+
-[140,145,150,155,160].map((x,i)=>`<circle cx="${x}" cy="${[190,194,196,194,190][i]}" r="2.8" fill="#fff" stroke="${O}" stroke-width="1"/>`).join("")+
-limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
-front=capBangs;held=use("i-bag",172,236,58)}
+[140,145,150,155,160].map((x,i)=>`<circle cx="${x}" cy="${[190,194,196,194,190][i]}" r="2.8" fill="#fff" stroke="${O}" stroke-width="1"/>`).join("")+arms(p.main)}
+held=use("i-bag",172,236,58)}
 else if(k==="minimal"){
-back=sh("M80 130Q78 56 150 54Q222 56 220 130L222 178Q202 186 192 166L108 166Q98 186 78 178Z",p.hair);
-body=shoes(p.shoe,14)+sh("M118 226L182 226L198 298L156 300L150 256L144 300L102 298Z",p.main2)+sh("M118 184Q150 176 182 184L188 232Q150 240 112 232Z",p.main)+`<path d="M140 182L150 196L160 182M150 196V232" stroke="${O}" stroke-width="2" fill="none"/><circle cx="150" cy="210" r="2" fill="${O}"/><circle cx="150" cy="222" r="2" fill="${O}"/>`+
-limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
-front=sh("M86 118Q88 60 150 58Q212 60 214 118Q150 100 86 118Z",p.hair);held=use("i-watch",94,226,24)}
+if(M){back=backShort;front=sh("M88 112Q90 60 150 58Q210 60 212 112Q196 90 150 90Q104 90 88 112Z",p.hair)}
+else{back=sh("M80 130Q78 56 150 54Q222 56 220 130L222 178Q202 186 192 166L108 166Q98 186 78 178Z",p.hair);front=sh("M86 118Q88 60 150 58Q212 60 214 118Q150 100 86 118Z",p.hair)}
+body=shoes(p.shoe,14)+sh("M118 226L182 226L198 298L156 300L150 256L144 300L102 298Z",p.main2)+sh("M118 184Q150 176 182 184L188 232Q150 240 112 232Z",p.main)+`<path d="M140 182L150 196L160 182M150 196V232" stroke="${O}" stroke-width="2" fill="none"/><circle cx="150" cy="210" r="2" fill="${O}"/><circle cx="150" cy="222" r="2" fill="${O}"/>`+arms(p.main);
+held=use("i-watch",94,226,24)}
 else if(k==="star"){
-back=sh("M80 132Q74 56 150 54Q226 56 220 132Q234 196 220 256Q204 246 200 208L100 208Q96 246 80 256Q66 196 80 132Z",p.hair);
+if(M){back=backShort;front=sh("M86 112Q84 50 150 46Q216 50 214 112Q200 80 150 78Q100 80 86 112Z",p.hair);
+body=shoes("#1b1013",14)+pants("#1b1013")+sh("M124 184L176 184L176 244L124 244Z","#fffdf8")+jacket(p.main,262)+
+sh("M140 180L148 214L134 198Z",p.main2)+sh("M160 180L152 214L166 198Z",p.main2)+sh("M140 186L150 191L160 186L160 196L150 191L140 196Z","#1b1013")+spark(126,232,5)+arms(p.main)}
+else{back=sh("M80 132Q74 56 150 54Q226 56 220 132Q234 196 220 256Q204 246 200 208L100 208Q96 246 80 256Q66 196 80 132Z",p.hair);
+front=sh("M86 118Q90 60 150 60Q212 62 214 118Q192 84 142 96Q112 104 86 118Z",p.hair)+`<circle cx="94" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/><circle cx="206" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/>`;
 body=`<ellipse cx="137" cy="306" rx="9" ry="5" fill="${p.shoe}"/><ellipse cx="163" cy="306" rx="9" ry="5" fill="${p.shoe}"/>`+sh("M118 186Q150 176 182 186L180 202Q150 208 120 202Z",SK)+
 sh("M122 188Q150 198 178 188L184 222Q196 262 204 302Q150 314 96 302Q104 262 116 222Z",p.main)+`<path d="M164 254Q167 280 172 304" stroke="${O}" stroke-width="2" fill="none"/>`+spark(132,250,7)+spark(178,280,5)+
-limb("M118 196Q102 222 108 244",SK,13)+hand(108,248)+limb("M182 196Q200 220 196 238",SK,13)+hand(196,242);
-front=sh("M86 118Q90 60 150 60Q212 62 214 118Q192 84 142 96Q112 104 86 118Z",p.hair)+`<circle cx="94" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/><circle cx="206" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/>`;
-top=use("i-shades",112,30,76);held=use("i-clutch",176,222,56)}
+limb("M118 196Q102 222 108 244",SK,13)+hand(108,248)+limb("M182 196Q200 220 196 238",SK,13)+hand(196,242)}
+top=use("i-shades",112,M?24:30,76);held=use("i-clutch",176,222,56)}
 else{
-back=sh("M196 78Q252 94 242 178Q230 148 206 116Z",p.hair)+backHair;
-body=`<ellipse cx="135" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="165" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M122 306H148M152 306H178" stroke="${O}" stroke-width="1.5"/>`+
-sh("M120 234L180 234L188 298L156 298L150 262L144 298L112 298Z",p.main2)+sh("M124 184L176 184L178 242L122 242Z","#fffdf8")+
-sh("M118 184Q132 178 140 180L148 214L144 248L112 244L110 200Z",p.main)+sh("M182 184Q168 178 160 180L152 214L156 248L188 244L190 200Z",p.main)+
-limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
-front=capBangs;held=use("i-gift",76,232,60)+use("i-watch",184,224,22)}
+if(M){back=backShort;front=sh("M86 118Q86 58 150 56Q214 58 214 118Q204 98 192 104Q186 88 170 96Q160 82 146 94Q132 84 122 98Q106 92 86 118Z",p.hair)}
+else{back=sh("M196 78Q252 94 242 178Q230 148 206 116Z",p.hair)+backHair;front=capBangs}
+body=sneakers+pants(p.main2)+sh("M124 184L176 184L178 242L122 242Z","#fffdf8")+jacket(p.main,248)+arms(p.main);
+held=use("i-gift",76,232,60)+use("i-watch",184,224,22)}
 const sp=[[52,72,9],[252,92,7],[60,236,6],[246,232,10],[238,38,5],[70,140,4]].map(a=>spark(...a)).join("");
 return`<svg viewBox="0 0 300 330" role="img" aria-label="${esc(PER[k].name[lang])}"><rect width="300" height="330" fill="#fffaf6"/><circle cx="150" cy="168" r="132" fill="${BG}"/>${sp}<ellipse cx="150" cy="312" rx="72" ry="9" fill="#000" opacity=".08"/>${back}${body}${face}${front}${top}${held}</svg>`}
 function resultHTML(){
 const s=scores(),k=pkey(s),P=PER[k];
 const rows=[["green",D("Sống xanh","Green values")],["status",D("Đẳng cấp","Status")],["value",D("Đáng đồng tiền","Value for money")],["risk",D("Lo hàng giả","Fake worries")]];
 const riskLine=s.risk>4.5?D("Bạn khá cẩn trọng với hàng giả, nên thường ưu tiên nơi bán có kiểm định rõ ràng.","You are wary of fakes, so you tend to stick to sellers with clear authentication."):D("Bạn khá tự tin khi chọn nơi mua đồ hiệu secondhand.","You feel fairly confident choosing where to buy pre-loved luxury.");
-return'<div class="res-grid"><figure class="sheet">'+figure(k)+'</figure><div class="res-text"><p class="small">'+(lang==="vi"?"Nhân vật của bạn":"Your character")+'</p><h3 class="pname">'+esc(P.name[lang])+'</h3><p class="ptag">'+esc(P.tag[lang])+'</p><p>'+esc(P.desc[lang])+' '+esc(riskLine[lang])+'</p><p><b>'+(lang==="vi"?"Món tủ: ":"Signature pieces: ")+'</b>'+esc(P.pieces[lang])+'</p><div class="bars">'+
+const g=figG||(ans.D1==="m"?"m":"f");
+return'<div class="res-grid"><div><figure class="sheet">'+figure(k,g)+'</figure><div class="gsw" role="group" aria-label="'+(lang==="vi"?"Chọn nhân vật":"Choose character")+'"><button type="button" data-g="f" aria-pressed="'+(g==="f")+'">'+(lang==="vi"?"Bé nữ":"Girl")+'</button><button type="button" data-g="m" aria-pressed="'+(g==="m")+'">'+(lang==="vi"?"Bé nam":"Boy")+'</button></div></div><div class="res-text"><p class="small">'+(lang==="vi"?"Nhân vật của bạn":"Your character")+'</p><h3 class="pname">'+esc(P.name[lang])+'</h3><p class="ptag">'+esc(P.tag[lang])+'</p><p>'+esc(P.desc[lang])+' '+esc(riskLine[lang])+'</p><p><b>'+(lang==="vi"?"Món tủ: ":"Signature pieces: ")+'</b>'+esc(P.pieces[lang])+'</p><div class="bars">'+
 rows.map(([key,l])=>'<div class="brow"><span>'+esc(l[lang])+'</span><span class="track"><i style="width:'+Math.round((s[key]-1)/6*100)+'%"></i></span><b>'+fmt(s[key])+'</b></div>').join("")+
 '</div><p class="small">'+(lang==="vi"?"Điểm trung bình trên thang 1-7, tính từ câu trả lời của bạn. Nhân vật chỉ mang tính giải trí, không ảnh hưởng đến kết quả nghiên cứu.":"Average scores on the 1-7 scale, from your answers. The character is just for fun and does not affect the research results.")+'</p><div class="haul">'+QSTEPS.map(q=>ico(q.ic)).join("")+'</div></div></div>'}
 
@@ -421,6 +432,7 @@ else ans[q.c]=t.value;
 document.getElementById("q-"+q.c)?.classList.remove("miss");save()});
 function onClick(e){const b=e.target.closest("button");if(!b||b.disabled)return;
 if(b.dataset.jump){go(+b.dataset.jump);return}
+if(b.dataset.g){figG=b.dataset.g;render();return}
 const s=STEPS[step];
 if(b.id==="go"){if(s.k==="welcome"){if(agreed)go(1)}else if(s.k==="q"){if(!check())return;if(s.id==="SCR"&&!eligible()){go(IDX("out"));return}popId=s.id;go(step+1)}else if(s.k==="review")submit()}
 else if(b.id==="back")go(step-1);
