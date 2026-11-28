@@ -2,7 +2,7 @@
 
 A bilingual (Vietnamese / English) online questionnaire for the student research project
 *"Green status or smart status? What drives Vietnamese Gen Z and Millennials to buy pre-loved luxury"*
-(Business Research Methods, International University, VNU-HCM).
+(Business Research Methods, International University - VNU-HCM).
 
 - **Anyone can open it** through its GitHub Pages link, on phone or computer.
 - **Only the repository owner can change it.** Others can read or copy the open-source code, but cannot edit your site.
