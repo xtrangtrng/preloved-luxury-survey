@@ -126,9 +126,6 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;
 .brow .track i{display:block;height:100%;background:var(--pick);border-radius:999px}
 .brow b{font-family:"Bodoni Moda",serif;text-align:right;font-variant-numeric:tabular-nums}
 .res-text .haul{justify-content:flex-start;margin:14px 0 0}
-.gsw{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.gsw button{font:500 15px Jost,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
-.gsw button[aria-pressed=true]{background:var(--pick);color:var(--pickInk);border-color:var(--pick)}
 .res-text .haul{gap:6px}
 .res-text .haul svg{width:36px;height:36px;padding:4px}
 @media (max-width:760px){.res-grid{grid-template-columns:1fr}}
@@ -308,6 +305,7 @@ const PER={
 icon:{name:D("Biểu Tượng Xanh","The Green Icon"),tag:D("Sang chảnh nhưng có tâm.","Glamour with a conscience."),
 desc:D("Bạn yêu cái đẹp và không ngại được chú ý, nhưng cũng muốn mỗi món đồ mình chọn đều có câu chuyện tử tế phía sau. Với bạn, đồ hiệu secondhand là cách vừa giữ phong cách, vừa bớt lãng phí: một chiếc túi kinh điển đáng giá hơn mười món mua vội.","You love beautiful things and don't mind being noticed, but you want every piece to carry a good story. Pre-loved luxury lets you keep your style while wasting less: one classic bag beats ten rushed buys."),
 pieces:D("Đầm trench thắt eo, chuỗi ngọc trai, túi xách cổ điển","Belted trench dress, pearls, classic top-handle bag"),
+piecesM:D("Áo trench, quần âu, túi xách da cổ điển","Trench coat, tailored trousers, classic leather top-handle bag"),
 notes:[[D("Đầm trench thắt eo","Belted trench dress"),262,300,214,300],[D("Ngọc trai vintage","Vintage pearls"),100,104,166,112],[D("Túi xách cổ điển","Classic top-handle bag"),100,300,124,300]],
 pal:{main:"#a9bfa2",main2:"#7f9a79",hair:"#3b2a24",shoe:"#d9b4a0"}},
 minimal:{name:D("Người Tối Giản Có Tâm","The Conscious Minimalist"),tag:D("Ít mà chất.","Less, but better."),
@@ -318,6 +316,7 @@ pal:{main:"#f1ebdf",main2:"#7d8a5e",hair:"#5a3d2b",shoe:"#8a5529"}},
 star:{name:D("Ngôi Sao Thảm Đỏ","The Red-Carpet Star"),tag:D("Bước ra là phải toả sáng.","Made to make an entrance."),
 desc:D("Bạn thích những món đồ khiến người khác phải ngoái nhìn, và đồ hiệu secondhand là lối tắt thông minh để chạm tới những thiết kế mơ ước. Điều bạn quan tâm nhất là món đồ thể hiện được đẳng cấp và cá tính của mình.","You love pieces that turn heads, and pre-loved luxury is your smart shortcut to dream designs. What matters most is that each piece shows your status and personality."),
 pieces:D("Đầm dạ hội xẻ tà, kính mát bản to, clutch khoá vàng, giày cao gót","Slit evening gown, oversized sunglasses, gold-clasp clutch, stilettos"),
+piecesM:D("Vest nhung đỏ rượu, nơ đen, kính mát bản to, clutch khoá vàng","Burgundy velvet tuxedo, black bow tie, oversized sunglasses, gold-clasp clutch"),
 notes:[[D("Kính mát bản to","Oversized sunglasses"),262,58,198,68],[D("Clutch khoá vàng","Gold-clasp clutch"),262,262,240,244],[D("Đầm xẻ tà","Slit gown"),100,430,146,430]],
 pal:{main:"#7a1631",main2:"#b8894a",hair:"#2a1a1a",shoe:"#1b1013"}},
 hunter:{name:D("Thợ Săn Deal Thông Thái","The Savvy Hunter"),tag:D("Đẹp, xịn, và phải đáng tiền.","Stylish, authentic, and worth the money."),
@@ -382,7 +381,7 @@ const s=scores(),k=pkey(s),P=PER[k];
 const rows=[["green",D("Sống xanh","Green values")],["status",D("Đẳng cấp","Status")],["value",D("Đáng đồng tiền","Value for money")],["risk",D("Lo hàng giả","Fake worries")]];
 const riskLine=s.risk>4.5?D("Bạn khá cẩn trọng với hàng giả, nên thường ưu tiên nơi bán có kiểm định rõ ràng.","You are wary of fakes, so you tend to stick to sellers with clear authentication."):D("Bạn khá tự tin khi chọn nơi mua đồ hiệu secondhand.","You feel fairly confident choosing where to buy pre-loved luxury.");
 const g=figG||(ans.D1==="m"?"m":"f");
-return'<div class="res-grid"><div><figure class="sheet">'+figure(k,g)+'</figure><div class="gsw" role="group" aria-label="'+(lang==="vi"?"Chọn nhân vật":"Choose character")+'"><button type="button" data-g="f" aria-pressed="'+(g==="f")+'">'+(lang==="vi"?"Bé nữ":"Girl")+'</button><button type="button" data-g="m" aria-pressed="'+(g==="m")+'">'+(lang==="vi"?"Bé nam":"Boy")+'</button></div></div><div class="res-text"><p class="small">'+(lang==="vi"?"Nhân vật của bạn":"Your character")+'</p><h3 class="pname">'+esc(P.name[lang])+'</h3><p class="ptag">'+esc(P.tag[lang])+'</p><p>'+esc(P.desc[lang])+' '+esc(riskLine[lang])+'</p><p><b>'+(lang==="vi"?"Món tủ: ":"Signature pieces: ")+'</b>'+esc(P.pieces[lang])+'</p><div class="bars">'+
+return'<div class="res-grid"><div><figure class="sheet">'+figure(k,g)+'</figure></div><div class="res-text"><p class="small">'+(lang==="vi"?"Nhân vật của bạn":"Your character")+'</p><h3 class="pname">'+esc(P.name[lang])+'</h3><p class="ptag">'+esc(P.tag[lang])+'</p><p>'+esc(P.desc[lang])+' '+esc(riskLine[lang])+'</p><p><b>'+(lang==="vi"?"Món tủ: ":"Signature pieces: ")+'</b>'+esc((g==="m"&&P.piecesM?P.piecesM:P.pieces)[lang])+'</p><div class="bars">'+
 rows.map(([key,l])=>'<div class="brow"><span>'+esc(l[lang])+'</span><span class="track"><i style="width:'+Math.round((s[key]-1)/6*100)+'%"></i></span><b>'+fmt(s[key])+'</b></div>').join("")+
 '</div><p class="small">'+(lang==="vi"?"Điểm trung bình trên thang 1-7, tính từ câu trả lời của bạn. Nhân vật chỉ mang tính giải trí, không ảnh hưởng đến kết quả nghiên cứu.":"Average scores on the 1-7 scale, from your answers. The character is just for fun and does not affect the research results.")+'</p><div class="haul">'+QSTEPS.map(q=>ico(q.ic)).join("")+'</div></div></div>'}
 
@@ -432,7 +431,6 @@ else ans[q.c]=t.value;
 document.getElementById("q-"+q.c)?.classList.remove("miss");save()});
 function onClick(e){const b=e.target.closest("button");if(!b||b.disabled)return;
 if(b.dataset.jump){go(+b.dataset.jump);return}
-if(b.dataset.g){figG=b.dataset.g;render();return}
 const s=STEPS[step];
 if(b.id==="go"){if(s.k==="welcome"){if(agreed)go(1)}else if(s.k==="q"){if(!check())return;if(s.id==="SCR"&&!eligible()){go(IDX("out"));return}popId=s.id;go(step+1)}else if(s.k==="review")submit()}
 else if(b.id==="back")go(step-1);
