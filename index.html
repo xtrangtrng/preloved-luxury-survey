@@ -7,7 +7,7 @@
 <title>Pre-loved Luxury Survey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed and glamorous: a boutique visit, not a web form
    IDEA an imaginary maison, "The Pre-loved Edit": the welcome is its lit shop window, each survey part is a counter, finishing a part puts that piece in your bag
@@ -327,47 +327,46 @@ function scores(){return{green:avg(["GCV1","GCV2","GCV3","GCV4","GCV5","GCV6","G
 const pkey=s=>s.green>4?(s.status>4?"icon":"minimal"):(s.status>4?"star":"hunter");
 const fmt=x=>lang==="vi"?x.toFixed(1).replace(".",","):x.toFixed(1);
 function figure(k){
-const p=PER[k].pal,ink="#2b1b22",skin="#f1d2c2";
-const sh=(d,f)=>`<path d="${d}" fill="${f}" filter="url(#wash)" opacity=".95"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round" filter="url(#sketch)"/>`;
-const limb=(d,c,w)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w+2.2}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${skin}" stroke="${ink}" stroke-width="1"/>`;
+const O="#4a2a33",SK="#ffe1d3",p=PER[k].pal;
+const sh=(d,f)=>`<path d="${d}" fill="${f}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const limb=(d,c,w)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="${w+5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="${SK}" stroke="${O}" stroke-width="2.5"/>`;
 const use=(id,x,y,w)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-const legL="M128 290Q121 400 125 470Q127 515 129 538L137 538Q140 515 142 470Q148 400 150 290Z",legR="M152 290Q160 400 160 470Q160 512 158 536L166 536Q170 512 173 470Q180 400 176 290Z";
-const heels=c=>sh("M122 536Q130 531 139 536L137 549Q129 557 119 556Z",c)+`<path d="M137 547L138 559" stroke="${ink}" stroke-width="1.6"/>`+sh("M155 534Q163 529 171 534L173 548Q165 558 155 556Z",c);
-const flats=(c,y)=>sh(`M116 ${y}Q130 ${y-7} 143 ${y}L143 ${y+10}Q130 ${y+14} 114 ${y+12}Z`,c)+sh(`M151 ${y}Q165 ${y-7} 178 ${y}L180 ${y+10}Q165 ${y+14} 149 ${y+12}Z`,c);
-const head=(back,front,shades)=>sh("M140 88L141 110Q150 116 159 110L160 88Z",skin)+back+sh("M150 47C140 47 134 56 134 68C134 81 141 90 150 90C159 90 166 81 166 68C166 56 160 47 150 47Z",skin)+front+
-(shades?"":`<path d="M141 66q4 -2.5 7 0M152 66q4 -2.5 7 0" stroke="${ink}" stroke-width="1.2" fill="none"/>`)+`<path d="M150 70l-1.5 5l2.5 .5" stroke="${ink}" stroke-width="1" fill="none"/><path d="M146 80q4 3 8 0" stroke="#a8324a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-const shadow=`<ellipse cx="150" cy="557" rx="62" ry="6" fill="#ead6cf" opacity=".8"/>`;
-let g="";
-if(k==="icon"){g=shadow+sh(legL,skin)+sh(legR,skin)+heels(p.shoe)+
-head(sh("M158 46C158 38 166 34 172 38C178 42 176 52 168 54C162 55 158 52 158 46Z",p.hair),sh("M133 66Q134 44 150 44Q166 44 167 66Q160 52 150 52Q140 52 133 66Z",p.hair),0)+
-sh("M118 124Q150 112 182 124L178 152L172 205Q188 300 198 420Q150 432 102 420Q112 300 128 205L122 152Z",p.main)+
-sh("M136 119L150 172L164 119L156 117L150 150L144 117Z",p.main2)+sh("M127 199Q150 205 173 199L174 211Q150 217 126 211Z",p.main2)+`<rect x="144" y="200" width="12" height="11" rx="2" fill="none" stroke="#b8894a" stroke-width="2"/>`+
-`<path d="M108 412Q150 424 192 412" stroke="${ink}" stroke-width=".8" stroke-dasharray="3 3" fill="none" opacity=".6"/>`+
-use("i-pearl",132,98,36)+limb("M121 128Q106 190 110 258",p.main,15)+hand(110,264)+use("i-bag",80,256,60)+limb("M179 128Q204 168 186 206",p.main,15)+hand(184,209)}
-else if(k==="minimal"){g=shadow+sh(legL,skin)+sh(legR,skin)+flats(p.shoe,543)+
-head("",sh("M132 70Q130 44 150 44Q170 44 168 70L170 94Q162 90 160 74Q150 56 140 74Q138 90 130 94Z",p.hair),0)+
-sh("M114 124Q150 110 186 124L190 165L178 222Q150 228 122 222L110 165Z",p.main)+`<path d="M140 118L150 140L160 118M150 140V218" stroke="${ink}" stroke-width="1" fill="none"/><circle cx="150" cy="160" r="1.6" fill="${ink}"/><circle cx="150" cy="185" r="1.6" fill="${ink}"/>`+
-sh("M126 216Q150 222 174 216Q192 380 202 545L158 545L150 320L142 545L98 545Q108 380 126 216Z",p.main2)+`<path d="M126 216Q150 222 174 216" stroke="${ink}" stroke-width="2.5" fill="none"/>`+
-limb("M120 128Q108 180 112 230",p.main,15)+limb("M112 232Q112 248 114 258",skin,10)+hand(114,264)+use("i-watch",102,236,22)+limb("M180 128Q196 175 182 226",p.main,15)+limb("M182 228Q178 236 172 242",skin,10)}
-else if(k==="star"){g=shadow+sh(legL,skin)+sh(legR,skin)+heels(p.shoe)+
-head(sh("M132 68Q132 44 150 44Q168 44 168 68Q176 100 172 130Q180 160 170 176Q166 150 162 120Q160 90 158 70Q150 56 142 70Q140 90 138 120Q134 150 130 176Q120 160 128 130Q124 100 132 68Z",p.hair),sh("M134 64Q136 44 150 44Q164 44 166 64Q158 50 146 54Q140 56 134 64Z",p.hair),1)+
-use("i-shades",129,40,42)+`<circle cx="134" cy="80" r="2.4" fill="#d9b56c"/><circle cx="166" cy="80" r="2.4" fill="#d9b56c"/>`+
-sh("M118 124Q150 110 182 124L178 150Q150 158 122 150Z",skin)+
-sh("M126 130Q150 142 174 130L171 205Q184 300 196 548Q150 558 104 548Q114 300 129 205Z",p.main)+
-`<path d="M132 130L136 117M168 130L164 117" stroke="${p.main2}" stroke-width="1.6"/>`+
-`<g clip-path="url(#slit)">${sh(legR,skin)}</g><path d="M164 362Q166 455 176 548" stroke="${ink}" stroke-width="1.1" fill="none"/>`+
-limb("M121 128Q110 190 116 252",skin,11)+hand(116,258)+limb("M179 128Q200 170 196 214",skin,11)+use("i-clutch",182,206,52)}
-else{g=shadow+sh(legL,skin)+sh(legR,skin)+flats(p.shoe,538)+`<path d="M114 548H144M149 548H180" stroke="${ink}" stroke-width="1"/>`+
-head(sh("M164 52Q188 66 182 112Q176 92 162 64Z",p.hair),sh("M133 66Q134 44 150 44Q166 44 167 66Q160 52 150 52Q140 52 133 66Z",p.hair),0)+
-sh("M126 122Q150 116 174 122L174 272L126 272Z","#fbfaf6")+
-sh("M126 262Q150 268 174 262Q180 400 174 540L156 540L151 330L147 540L128 540Q120 400 126 262Z",p.main2)+`<path d="M138 300V330M162 300V330" stroke="#dfe8f2" stroke-width="1" opacity=".8"/>`+
-sh("M114 124Q130 116 142 118L150 175L146 290L116 284L110 170Z",p.main)+sh("M186 124Q170 116 158 118L150 175L154 290L184 284L190 170Z",p.main)+
-`<path d="M142 118L136 150L150 175M158 118L164 150L150 175M120 240H138M162 240H180" stroke="${ink}" stroke-width="1" fill="none"/>`+
-limb("M117 128Q102 196 108 262",p.main,16)+hand(108,268)+use("i-gift",74,258,62)+limb("M183 128Q198 196 192 262",p.main,16)+hand(192,268)+use("i-watch",181,242,20)}
-const notes=PER[k].notes.map(([t,x,y,px,py])=>`<path d="M${x+(x<180?4:-4)} ${y-4}L${px} ${py}" stroke="#a8324a" stroke-width=".9" fill="none"/><circle cx="${px}" cy="${py}" r="2" fill="#a8324a"/><text x="${x}" y="${y}" text-anchor="${x<180?"end":"start"}" class="note">${esc(t[lang])}</text>`).join("");
-const sw=[p.main,p.main2,p.hair].map((c,i)=>`<rect x="${14+i*26}" y="566" width="20" height="20" rx="3" fill="${c}" stroke="#d8c3bb" filter="url(#wash)"/>`).join("");
-return`<svg viewBox="0 0 420 600" role="img" aria-label="${esc(PER[k].name[lang])}"><rect width="420" height="600" fill="#fffaf6"/><g transform="translate(30 0)"><text x="0" y="30" class="note big">Look 01 · ${esc(PER[k].name[lang])}</text><g transform="translate(30 0)">${g}</g>${notes}${sw}<text x="96" y="581" class="note">${lang==="vi"?"bảng màu":"palette"}</text></g></svg>`}
+const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#e8c27a"/>`;
+const shoes=(c,r)=>`<ellipse cx="135" cy="303" rx="${r}" ry="7" fill="${c}" stroke="${O}" stroke-width="2.5"/><ellipse cx="165" cy="303" rx="${r}" ry="7" fill="${c}" stroke="${O}" stroke-width="2.5"/>`;
+const legs=limb("M137 272L137 296",SK,12)+limb("M163 272L163 296",SK,12);
+const face=`<ellipse cx="150" cy="128" rx="64" ry="58" fill="${SK}" stroke="${O}" stroke-width="2.5"/><ellipse cx="126" cy="140" rx="10" ry="13" fill="${O}"/><ellipse cx="174" cy="140" rx="10" ry="13" fill="${O}"/><circle cx="122" cy="134" r="4" fill="#fff"/><circle cx="170" cy="134" r="4" fill="#fff"/><circle cx="129" cy="145" r="2" fill="#fff"/><circle cx="177" cy="145" r="2" fill="#fff"/><ellipse cx="107" cy="159" rx="10" ry="5.5" fill="#f59aaa" opacity=".6"/><ellipse cx="193" cy="159" rx="10" ry="5.5" fill="#f59aaa" opacity=".6"/><path d="M143 160q3.5 4 7 0q3.5 4 7 0" fill="none" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`;
+const capBangs=sh("M86 120Q88 62 150 60Q212 62 214 120Q200 96 178 92Q162 108 150 92Q138 108 122 92Q100 96 86 120Z",p.hair);
+const backHair=`<ellipse cx="150" cy="122" rx="70" ry="64" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`;
+const BG={icon:"#e7f1e3",minimal:"#f3eee3",star:"#f8e2e8",hunter:"#e6edf6"}[k];
+let back="",body="",front="",top="",held="";
+if(k==="icon"){
+back=`<circle cx="150" cy="56" r="22" fill="${p.hair}" stroke="${O}" stroke-width="2.5"/>`+backHair;
+body=legs+shoes(p.shoe,13)+sh("M120 184Q150 176 180 184L198 270Q150 282 102 270Z",p.main)+sh("M136 182L150 206L164 182Z","#fffaf3")+sh("M112 226Q150 234 188 226L190 238Q150 246 110 238Z",p.main2)+`<rect x="144" y="228" width="12" height="11" rx="2" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/>`+
+[140,145,150,155,160].map((x,i)=>`<circle cx="${x}" cy="${[190,194,196,194,190][i]}" r="2.8" fill="#fff" stroke="${O}" stroke-width="1"/>`).join("")+
+limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
+front=capBangs;held=use("i-bag",172,236,58)}
+else if(k==="minimal"){
+back=sh("M80 130Q78 56 150 54Q222 56 220 130L222 178Q202 186 192 166L108 166Q98 186 78 178Z",p.hair);
+body=shoes(p.shoe,14)+sh("M118 226L182 226L198 298L156 300L150 256L144 300L102 298Z",p.main2)+sh("M118 184Q150 176 182 184L188 232Q150 240 112 232Z",p.main)+`<path d="M140 182L150 196L160 182M150 196V232" stroke="${O}" stroke-width="2" fill="none"/><circle cx="150" cy="210" r="2" fill="${O}"/><circle cx="150" cy="222" r="2" fill="${O}"/>`+
+limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
+front=sh("M86 118Q88 60 150 58Q212 60 214 118Q150 100 86 118Z",p.hair);held=use("i-watch",94,226,24)}
+else if(k==="star"){
+back=sh("M80 132Q74 56 150 54Q226 56 220 132Q234 196 220 256Q204 246 200 208L100 208Q96 246 80 256Q66 196 80 132Z",p.hair);
+body=`<ellipse cx="137" cy="306" rx="9" ry="5" fill="${p.shoe}"/><ellipse cx="163" cy="306" rx="9" ry="5" fill="${p.shoe}"/>`+sh("M118 186Q150 176 182 186L180 202Q150 208 120 202Z",SK)+
+sh("M122 188Q150 198 178 188L184 222Q196 262 204 302Q150 314 96 302Q104 262 116 222Z",p.main)+`<path d="M164 254Q167 280 172 304" stroke="${O}" stroke-width="2" fill="none"/>`+spark(132,250,7)+spark(178,280,5)+
+limb("M118 196Q102 222 108 244",SK,13)+hand(108,248)+limb("M182 196Q200 220 196 238",SK,13)+hand(196,242);
+front=sh("M86 118Q90 60 150 60Q212 62 214 118Q192 84 142 96Q112 104 86 118Z",p.hair)+`<circle cx="94" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/><circle cx="206" cy="168" r="4" fill="#e8c27a" stroke="${O}" stroke-width="1.5"/>`;
+top=use("i-shades",112,30,76);held=use("i-clutch",176,222,56)}
+else{
+back=sh("M196 78Q252 94 242 178Q230 148 206 116Z",p.hair)+backHair;
+body=`<ellipse cx="135" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><ellipse cx="165" cy="303" rx="14" ry="8" fill="#fff" stroke="${O}" stroke-width="2.5"/><path d="M122 306H148M152 306H178" stroke="${O}" stroke-width="1.5"/>`+
+sh("M120 234L180 234L188 298L156 298L150 262L144 298L112 298Z",p.main2)+sh("M124 184L176 184L178 242L122 242Z","#fffdf8")+
+sh("M118 184Q132 178 140 180L148 214L144 248L112 244L110 200Z",p.main)+sh("M182 184Q168 178 160 180L152 214L156 248L188 244L190 200Z",p.main)+
+limb("M116 196Q100 222 108 244",p.main,15)+hand(108,248)+limb("M184 196Q200 222 194 242",p.main,15)+hand(194,246);
+front=capBangs;held=use("i-gift",76,232,60)+use("i-watch",184,224,22)}
+const sp=[[52,72,9],[252,92,7],[60,236,6],[246,232,10],[238,38,5],[70,140,4]].map(a=>spark(...a)).join("");
+return`<svg viewBox="0 0 300 330" role="img" aria-label="${esc(PER[k].name[lang])}"><rect width="300" height="330" fill="#fffaf6"/><circle cx="150" cy="168" r="132" fill="${BG}"/>${sp}<ellipse cx="150" cy="312" rx="72" ry="9" fill="#000" opacity=".08"/>${back}${body}${face}${front}${top}${held}</svg>`}
 function resultHTML(){
 const s=scores(),k=pkey(s),P=PER[k];
 const rows=[["green",D("Sống xanh","Green values")],["status",D("Đẳng cấp","Status")],["value",D("Đáng đồng tiền","Value for money")],["risk",D("Lo hàng giả","Fake worries")]];
