@@ -7,7 +7,7 @@
 <title>Pre-loved Luxury Survey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, hushed and glamorous: a boutique visit, not a web form
    IDEA an imaginary maison, "The Pre-loved Edit": the welcome is its lit shop window, each survey part is a counter, finishing a part puts that piece in your bag
@@ -112,6 +112,23 @@ textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;
 .foot{border-top:1px solid var(--line);background:var(--paper);font-size:13px;color:var(--muted)}
 .foot-in{max-width:1180px;margin:0 auto;padding:22px max(16px,3vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .foot b{font-family:"Bodoni Moda",serif;color:var(--ink);font-size:15px}
+.result h2{font-size:clamp(32px,4.6vw,48px);margin:0 0 8px}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.sheet{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fffaf6}
+.sheet svg{display:block;width:100%;height:auto}
+.note{font:600 15px Caveat,"Bradley Hand",cursive;fill:#a8324a}
+.note.big{font-size:21px;fill:#2b1b22}
+.pname{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:2px 0 6px}
+.ptag{font-family:"Bodoni Moda",serif;font-style:italic;color:var(--gold);font-size:19px;margin:0 0 14px}
+.bars{display:grid;gap:10px;margin:18px 0 10px}
+.brow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.brow .track{height:10px;border-radius:999px;background:var(--blush);overflow:hidden}
+.brow .track i{display:block;height:100%;background:var(--pick);border-radius:999px}
+.brow b{font-family:"Bodoni Moda",serif;text-align:right;font-variant-numeric:tabular-nums}
+.res-text .haul{justify-content:flex-start;margin:14px 0 0}
+.res-text .haul{gap:6px}
+.res-text .haul svg{width:36px;height:36px;padding:4px}
+@media (max-width:760px){.res-grid{grid-template-columns:1fr}}
 @media (max-width:860px){
 .dept{grid-template-columns:1fr;gap:16px}
 .display{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left;padding:14px 18px}
@@ -159,6 +176,9 @@ legend{flex-direction:column;gap:2px}
 <symbol id="i-loupe" viewBox="0 0 120 120"><path d="M10 74H44L54 86L44 98H10Z" fill="#fffaf5" stroke="#d9b56c" stroke-width="2"/><circle cx="46" cy="86" r="3" fill="none" stroke="#a37a32" stroke-width="1.5"/><path d="M16 82H34M16 90H30" stroke="#c9a9b0" stroke-width="2"/><path d="M90 66L108 92" stroke="url(#gBlack)" stroke-width="11" stroke-linecap="round"/><circle cx="70" cy="42" r="26" fill="url(#gGlass)" stroke="url(#gGold)" stroke-width="7"/><path d="M58 46H82" stroke="#5b0f24" stroke-width="2" stroke-dasharray="3 3"/><path d="M58 32Q63 25 72 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
 <symbol id="i-gift" viewBox="0 0 120 120"><path d="M44 40C44 16 76 16 76 40" fill="none" stroke="url(#gGold)" stroke-width="4"/><path d="M38 40L47 25L55 38L62 22L70 38L78 27L84 40Z" fill="#fffaf5" stroke="#eed8d3"/><path d="M24 38H96L102 110H18Z" fill="url(#gRose)"/><path d="M84 38H96L102 110H90Z" fill="#7a2a3a" opacity=".2"/><path d="M38 72H82" stroke="#fffaf5" stroke-width="2"/><path d="M50 79H70" stroke="#fffaf5" stroke-width="1.5"/><path d="M60 56Q50 46 46 54Q44 62 60 60Q76 62 74 54Q70 46 60 56Z" fill="url(#gBord)"/></symbol>
 <symbol id="i-loafer" viewBox="0 0 120 120"><path d="M8 92Q8 74 30 70L64 64Q76 62 84 54Q92 49 104 53Q112 57 112 72V90Q112 97 104 97H16Q8 97 8 92Z" fill="url(#gTan)"/><path d="M8 93Q9 101 18 101H104Q112 101 112 93" fill="none" stroke="#3a2412" stroke-width="5" stroke-linecap="round"/><path d="M24 75Q40 67 64 67" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="54" y="60" width="20" height="6" rx="3" fill="url(#gGold)" transform="rotate(-12 64 63)"/><path d="M84 56Q94 52 104 56" fill="none" stroke="#5a3517" stroke-width="2"/></symbol>
+<filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="slit"><rect x="150" y="362" width="70" height="200"/></clipPath>
 </defs>
 </svg>
 <div class="promo" id="promo"></div>
@@ -178,8 +198,8 @@ legend{flex-direction:column;gap:2px}
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxD7tsxr-Lr3kUv6ZImIlzglsvhgcnW-3ex00rMw3igdEvCEc0iETPfeiLQfnDsGNFJ9Q/exec";
 /* ================================================================================================== */
 const T={
-vi:{promo:"Khảo sát nghiên cứu của sinh viên · Ẩn danh · 8-10 phút · Không bán hàng",sub:"Khảo sát về đồ hiệu secondhand",title:"Đồ hiệu secondhand: mua vì môi trường hay vì phong cách?",lead:"Cửa hàng này chỉ là hình minh hoạ cho bài khảo sát. Bạn sẽ đi qua 10 quầy, mỗi quầy có vài câu hỏi ngắn. Trả lời xong quầy nào, món đồ ở quầy đó sẽ vào bộ sưu tập của bạn.",next:"Tiếp tục",back:"Quay lại",start:"Bắt đầu",submit:"Gửi câu trả lời",miss:"Bạn còn sót vài câu (đánh dấu màu đỏ), trả lời giúp mình nhé.",agree:"Tôi đã đọc thông tin ở trên, đủ 18 tuổi và đồng ý tham gia.",sd:"Hoàn toàn không đồng ý",sa:"Hoàn toàn đồng ý",edit:"Sửa",review:"Kiểm tra lại trước khi gửi",reviewLead:"Đây là các quầy bạn đã đi qua. Muốn đổi câu trả lời ở quầy nào thì bấm “Sửa”.",answered:"câu đã trả lời",counter:"Quầy",bag:"Bộ sưu tập",addNote:"Trả lời xong quầy này để nhận {i}.",saved:"Cảm ơn bạn!",savedLead:"Câu trả lời của bạn đã được ghi lại. Cảm ơn bạn đã dành thời gian giúp mình hoàn thành đề tài!",code:"Trang chưa lưu được câu trả lời tự động. Bạn bấm “Sao chép” rồi gửi đoạn mã bên dưới cho mình nhé.",copy:"Sao chép",copied:"Đã sao chép",outT:"Cảm ơn bạn đã ghé qua!",outL:"Khảo sát này dành cho người đang sống ở Việt Nam, sinh từ năm 1981 đến 2008, và đã mua hoặc từng nghiêm túc tính mua đồ hiệu secondhand trong 12 tháng qua. Rất tiếc lần này bạn chưa thuộc nhóm phù hợp.",again:"Bạn đã gửi câu trả lời trước đó rồi. Nếu gửi lại, câu trả lời mới sẽ được tính là một lượt riêng.",restart:"Làm lại từ đầu",yr:"Chọn năm sinh",sources:"Nguồn thang đo (dành cho giảng viên và người nghiên cứu)",saving:"Đang gửi…",f1:"Người thực hiện: Trần Nguyễn Xuân Trang · Môn Phương pháp nghiên cứu kinh doanh · Trường Đại học Quốc tế, ĐHQG TP.HCM",f2:"“The Pre-loved Edit” chỉ là tên minh hoạ cho khảo sát học thuật này: không phải cửa hàng thật, không bán hàng và không liên quan đến thương hiệu nào."},
-en:{promo:"Student research survey · Anonymous · 8-10 minutes · Nothing for sale",sub:"A survey on pre-loved luxury",title:"Pre-loved luxury: for the planet, or for the look?",lead:"Take a stroll through the ten counters of this imaginary boutique. Each counter is a few short questions; finish one and its piece goes into your bag.",next:"Add to bag & continue",back:"Back",start:"Step inside",submit:"Complete your visit",miss:"Please answer the highlighted questions.",agree:"I have read the information above, I am 18 or older, and I agree to take part.",sd:"Strongly disagree",sa:"Strongly agree",edit:"Edit",review:"Your bag",reviewLead:"Check the pieces in your bag. You can go back to any counter to change an answer.",answered:"answered",counter:"Counter",bag:"Your bag",addNote:"Finish this counter to add the {i} to your bag.",saved:"Thank you!",savedLead:"Your bag holds all ten pieces and your answers have been recorded. You are helping research on sustainable consumption in Vietnam.",code:"This page could not save your answers automatically. Please copy the code below and send it to the researcher.",copy:"Copy",copied:"Copied",outT:"Thank you for stopping by",outL:"This survey is for people living in Vietnam, born between 1981 and 2008, who bought or seriously considered buying pre-loved luxury in the past 12 months. You are not in this round's target group.",again:"You have already submitted once. Submitting again will be recorded as a new response.",restart:"Start over",yr:"Select year",sources:"Measurement sources (for lecturers and researchers)",saving:"Saving…",f1:"Researcher: Tran Nguyen Xuan Trang · Business Research Methods · International University, VNU-HCM",f2:"“The Pre-loved Edit” is an illustrative name for this academic survey: it is not a real shop, sells nothing and is not linked to any brand."}};
+vi:{promo:"Khảo sát nghiên cứu của sinh viên · Ẩn danh · 8-10 phút · Không bán hàng",sub:"Khảo sát về đồ hiệu secondhand",title:"Đồ hiệu secondhand: mua vì môi trường hay vì phong cách?",lead:"Cửa hàng này chỉ là hình minh hoạ cho bài khảo sát. Bạn sẽ đi qua 10 quầy, mỗi quầy có vài câu hỏi ngắn. Trả lời xong quầy nào, món đồ ở quầy đó sẽ vào bộ sưu tập của bạn.",next:"Tiếp tục",back:"Quay lại",start:"Bắt đầu",submit:"Gửi câu trả lời",miss:"Bạn còn sót vài câu (đánh dấu màu đỏ), trả lời giúp mình nhé.",agree:"Tôi đã đọc thông tin ở trên, đủ 18 tuổi và đồng ý tham gia.",sd:"Hoàn toàn không đồng ý",sa:"Hoàn toàn đồng ý",edit:"Sửa",review:"Kiểm tra lại trước khi gửi",reviewLead:"Đây là các quầy bạn đã đi qua. Muốn đổi câu trả lời ở quầy nào thì bấm “Sửa”.",answered:"câu đã trả lời",counter:"Quầy",bag:"Bộ sưu tập",addNote:"Trả lời xong quầy này để nhận {i}.",saved:"Cảm ơn bạn!",savedLead:"Câu trả lời của bạn đã được ghi lại. Bộ sưu tập đã đủ 10 món, và đây là nhân vật thời trang được phác thảo từ chính câu trả lời của bạn.",code:"Trang chưa lưu được câu trả lời tự động. Bạn bấm “Sao chép” rồi gửi đoạn mã bên dưới cho mình nhé.",copy:"Sao chép",copied:"Đã sao chép",outT:"Cảm ơn bạn đã ghé qua!",outL:"Khảo sát này dành cho người đang sống ở Việt Nam, sinh từ năm 1981 đến 2008, và đã mua hoặc từng nghiêm túc tính mua đồ hiệu secondhand trong 12 tháng qua. Rất tiếc lần này bạn chưa thuộc nhóm phù hợp.",again:"Bạn đã gửi câu trả lời trước đó rồi. Nếu gửi lại, câu trả lời mới sẽ được tính là một lượt riêng.",restart:"Làm lại từ đầu",yr:"Chọn năm sinh",sources:"Nguồn thang đo (dành cho giảng viên và người nghiên cứu)",saving:"Đang gửi…",f1:"Người thực hiện: Trần Nguyễn Xuân Trang · Môn Phương pháp nghiên cứu kinh doanh · Trường Đại học Quốc tế - ĐHQG TP.HCM"},
+en:{promo:"Student research survey · Anonymous · 8-10 minutes · Nothing for sale",sub:"A survey on pre-loved luxury",title:"Pre-loved luxury: for the planet, or for the look?",lead:"Take a stroll through the ten counters of this imaginary boutique. Each counter is a few short questions; finish one and its piece goes into your bag.",next:"Add to bag & continue",back:"Back",start:"Step inside",submit:"Complete your visit",miss:"Please answer the highlighted questions.",agree:"I have read the information above, I am 18 or older, and I agree to take part.",sd:"Strongly disagree",sa:"Strongly agree",edit:"Edit",review:"Your bag",reviewLead:"Check the pieces in your bag. You can go back to any counter to change an answer.",answered:"answered",counter:"Counter",bag:"Your bag",addNote:"Finish this counter to add the {i} to your bag.",saved:"Thank you!",savedLead:"Your answers have been recorded. Your collection has all ten pieces, and here is the fashion character sketched from your own answers.",code:"This page could not save your answers automatically. Please copy the code below and send it to the researcher.",copy:"Copy",copied:"Copied",outT:"Thank you for stopping by",outL:"This survey is for people living in Vietnam, born between 1981 and 2008, who bought or seriously considered buying pre-loved luxury in the past 12 months. You are not in this round's target group.",again:"You have already submitted once. Submitting again will be recorded as a new response.",restart:"Start over",yr:"Select year",sources:"Measurement sources (for lecturers and researchers)",saving:"Saving…",f1:"Researcher: Tran Nguyen Xuan Trang · Business Research Methods · International University - VNU-HCM"}};
 const LK={vi:["Hoàn toàn không đồng ý","Không đồng ý","Hơi không đồng ý","Trung lập","Hơi đồng ý","Đồng ý","Hoàn toàn đồng ý"],en:["Strongly disagree","Disagree","Somewhat disagree","Neutral","Somewhat agree","Agree","Strongly agree"]};
 const DEF={vi:"<b>Đồ hiệu secondhand</b> là những món đồ <b>chính hãng</b> của các thương hiệu cao cấp (túi xách, đồng hồ, giày, quần áo, trang sức, phụ kiện) đã có người dùng trước đó và được bán lại, ví dụ qua shop ký gửi, hội nhóm Facebook, TikTok/Instagram hoặc các trang bán lại.",en:"<b>Pre-loved luxury</b> means <b>authentic</b> luxury-brand items (bags, watches, shoes, clothing, jewellery, accessories) that had a previous owner and are resold through consignment stores, Facebook groups, TikTok/Instagram or resale platforms."};
 const o=(v,en,vi)=>({v,en,vi});
@@ -281,15 +301,90 @@ return'<fieldset id="'+id+'"><legend id="'+id+'-l"><span class="num">'+(i+1)+'</
 function display(s){const n=QSTEPS.indexOf(s)+1;
 return'<aside class="display"><svg viewBox="0 0 160 170" aria-hidden="true"><path d="M18 170V82A62 62 0 0 1 142 82V170Z" fill="var(--paper)"/><rect x="40" y="128" width="80" height="42" fill="url(#gMarble)"/><ellipse cx="80" cy="128" rx="40" ry="6" fill="#fff"/><ellipse cx="80" cy="129" rx="30" ry="3.5" fill="#3a0814" opacity=".15"/><use href="#'+s.ic+'" x="24" y="31" width="112" height="112"/></svg><div class="dnum">'+tx("counter")+' '+n+'/'+NQ+'</div><div class="dname">'+esc(s.dep[lang])+'</div><p class="dnote">'+esc(tx("addNote").replace("{i}",s.it[lang]))+'</p></aside>'}
 function srcList(){return'<details><summary>'+tx("sources")+'</summary><ul class="facts small">'+QSTEPS.filter(s=>s.src).map(s=>'<li><b>'+s.id+'</b> · '+esc(s.src)+'</li>').join("")+'</ul></details>'}
+const PER={
+icon:{name:D("Biểu Tượng Xanh","The Green Icon"),tag:D("Sang chảnh nhưng có tâm.","Glamour with a conscience."),
+desc:D("Bạn yêu cái đẹp và không ngại được chú ý, nhưng cũng muốn mỗi món đồ mình chọn đều có câu chuyện tử tế phía sau. Với bạn, đồ hiệu secondhand là cách vừa giữ phong cách, vừa bớt lãng phí: một chiếc túi kinh điển đáng giá hơn mười món mua vội.","You love beautiful things and don't mind being noticed, but you want every piece to carry a good story. Pre-loved luxury lets you keep your style while wasting less: one classic bag beats ten rushed buys."),
+pieces:D("Đầm trench thắt eo, chuỗi ngọc trai, túi xách cổ điển","Belted trench dress, pearls, classic top-handle bag"),
+notes:[[D("Đầm trench thắt eo","Belted trench dress"),262,300,214,300],[D("Ngọc trai vintage","Vintage pearls"),100,104,166,112],[D("Túi xách cổ điển","Classic top-handle bag"),100,300,124,300]],
+pal:{main:"#a9bfa2",main2:"#7f9a79",hair:"#3b2a24",shoe:"#d9b4a0"}},
+minimal:{name:D("Người Tối Giản Có Tâm","The Conscious Minimalist"),tag:D("Ít mà chất.","Less, but better."),
+desc:D("Bạn không cần logo to để thấy tự tin. Bạn chọn đồ bền, dễ phối và dùng lâu, và thích ý tưởng cho một món đồ tốt thêm một vòng đời mới. Tủ đồ của bạn nhỏ, nhưng món nào cũng có lý do để ở đó.","You don't need a big logo to feel confident. You pick pieces that last, mix easily and get worn often, and you like giving a good item a second life. Your wardrobe is small, but everything in it has a reason to be there."),
+pieces:D("Sơ mi linen, quần ống rộng, đồng hồ dây da, giày lười","Linen shirt, wide-leg trousers, leather-strap watch, loafers"),
+notes:[[D("Sơ mi linen","Linen shirt"),262,165,218,165],[D("Đồng hồ dây da","Leather-strap watch"),100,247,136,247],[D("Quần ống rộng","Wide-leg trousers"),262,430,224,430]],
+pal:{main:"#f1ebdf",main2:"#7d8a5e",hair:"#5a3d2b",shoe:"#8a5529"}},
+star:{name:D("Ngôi Sao Thảm Đỏ","The Red-Carpet Star"),tag:D("Bước ra là phải toả sáng.","Made to make an entrance."),
+desc:D("Bạn thích những món đồ khiến người khác phải ngoái nhìn, và đồ hiệu secondhand là lối tắt thông minh để chạm tới những thiết kế mơ ước. Điều bạn quan tâm nhất là món đồ thể hiện được đẳng cấp và cá tính của mình.","You love pieces that turn heads, and pre-loved luxury is your smart shortcut to dream designs. What matters most is that each piece shows your status and personality."),
+pieces:D("Đầm dạ hội xẻ tà, kính mát bản to, clutch khoá vàng, giày cao gót","Slit evening gown, oversized sunglasses, gold-clasp clutch, stilettos"),
+notes:[[D("Kính mát bản to","Oversized sunglasses"),262,58,198,68],[D("Clutch khoá vàng","Gold-clasp clutch"),262,262,240,244],[D("Đầm xẻ tà","Slit gown"),100,430,146,430]],
+pal:{main:"#7a1631",main2:"#b8894a",hair:"#2a1a1a",shoe:"#1b1013"}},
+hunter:{name:D("Thợ Săn Deal Thông Thái","The Savvy Hunter"),tag:D("Đẹp, xịn, và phải đáng tiền.","Stylish, authentic, and worth the money."),
+desc:D("Bạn mua sắm bằng cái đầu tỉnh táo: so giá, soi kỹ, và chỉ xuống tiền khi thấy xứng đáng. Với bạn, đồ hiệu secondhand là bài toán giá trị: chất lượng thật, giá hợp lý, không cần chạy theo ai.","You shop with a clear head: compare prices, check carefully, and only pay when it's worth it. For you, pre-loved luxury is a value equation: real quality, a fair price, and no need to chase anyone."),
+pieces:D("Blazer màu lạc đà, quần jeans, sneaker trắng, túi mua sắm","Camel blazer, straight jeans, white sneakers, shopping bag"),
+notes:[[D("Blazer màu lạc đà","Camel blazer"),262,190,220,190],[D("Túi mua sắm","Shopping bag"),100,300,108,300],[D("Sneaker trắng","White sneakers"),262,548,210,548]],
+pal:{main:"#c9a074",main2:"#6f8fb5",hair:"#6b4a33",shoe:"#ffffff"}}};
+const avg=cs=>{const v=cs.map(c=>c==="SC4"?8-(+ans[c]):+ans[c]).filter(x=>x>0);return v.length?v.reduce((a,b)=>a+b,0)/v.length:4};
+function scores(){return{green:avg(["GCV1","GCV2","GCV3","GCV4","GCV5","GCV6","GSI1","GSI2","GSI3"]),status:avg(["SC1","SC2","SC3","SC4","SC5","PSV1","PSV2","PSV3","PSV4"]),value:avg(["VC1","VC2","VC3","VC4"]),risk:avg(["AR1","AR2","AR3","AR4"])}}
+const pkey=s=>s.green>4?(s.status>4?"icon":"minimal"):(s.status>4?"star":"hunter");
+const fmt=x=>lang==="vi"?x.toFixed(1).replace(".",","):x.toFixed(1);
+function figure(k){
+const p=PER[k].pal,ink="#2b1b22",skin="#f1d2c2";
+const sh=(d,f)=>`<path d="${d}" fill="${f}" filter="url(#wash)" opacity=".95"/><path d="${d}" fill="none" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round" filter="url(#sketch)"/>`;
+const limb=(d,c,w)=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w+2.2}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const hand=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${skin}" stroke="${ink}" stroke-width="1"/>`;
+const use=(id,x,y,w)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+const legL="M128 290Q121 400 125 470Q127 515 129 538L137 538Q140 515 142 470Q148 400 150 290Z",legR="M152 290Q160 400 160 470Q160 512 158 536L166 536Q170 512 173 470Q180 400 176 290Z";
+const heels=c=>sh("M122 536Q130 531 139 536L137 549Q129 557 119 556Z",c)+`<path d="M137 547L138 559" stroke="${ink}" stroke-width="1.6"/>`+sh("M155 534Q163 529 171 534L173 548Q165 558 155 556Z",c);
+const flats=(c,y)=>sh(`M116 ${y}Q130 ${y-7} 143 ${y}L143 ${y+10}Q130 ${y+14} 114 ${y+12}Z`,c)+sh(`M151 ${y}Q165 ${y-7} 178 ${y}L180 ${y+10}Q165 ${y+14} 149 ${y+12}Z`,c);
+const head=(back,front,shades)=>sh("M140 88L141 110Q150 116 159 110L160 88Z",skin)+back+sh("M150 47C140 47 134 56 134 68C134 81 141 90 150 90C159 90 166 81 166 68C166 56 160 47 150 47Z",skin)+front+
+(shades?"":`<path d="M141 66q4 -2.5 7 0M152 66q4 -2.5 7 0" stroke="${ink}" stroke-width="1.2" fill="none"/>`)+`<path d="M150 70l-1.5 5l2.5 .5" stroke="${ink}" stroke-width="1" fill="none"/><path d="M146 80q4 3 8 0" stroke="#a8324a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const shadow=`<ellipse cx="150" cy="557" rx="62" ry="6" fill="#ead6cf" opacity=".8"/>`;
+let g="";
+if(k==="icon"){g=shadow+sh(legL,skin)+sh(legR,skin)+heels(p.shoe)+
+head(sh("M158 46C158 38 166 34 172 38C178 42 176 52 168 54C162 55 158 52 158 46Z",p.hair),sh("M133 66Q134 44 150 44Q166 44 167 66Q160 52 150 52Q140 52 133 66Z",p.hair),0)+
+sh("M118 124Q150 112 182 124L178 152L172 205Q188 300 198 420Q150 432 102 420Q112 300 128 205L122 152Z",p.main)+
+sh("M136 119L150 172L164 119L156 117L150 150L144 117Z",p.main2)+sh("M127 199Q150 205 173 199L174 211Q150 217 126 211Z",p.main2)+`<rect x="144" y="200" width="12" height="11" rx="2" fill="none" stroke="#b8894a" stroke-width="2"/>`+
+`<path d="M108 412Q150 424 192 412" stroke="${ink}" stroke-width=".8" stroke-dasharray="3 3" fill="none" opacity=".6"/>`+
+use("i-pearl",132,98,36)+limb("M121 128Q106 190 110 258",p.main,15)+hand(110,264)+use("i-bag",80,256,60)+limb("M179 128Q204 168 186 206",p.main,15)+hand(184,209)}
+else if(k==="minimal"){g=shadow+sh(legL,skin)+sh(legR,skin)+flats(p.shoe,543)+
+head("",sh("M132 70Q130 44 150 44Q170 44 168 70L170 94Q162 90 160 74Q150 56 140 74Q138 90 130 94Z",p.hair),0)+
+sh("M114 124Q150 110 186 124L190 165L178 222Q150 228 122 222L110 165Z",p.main)+`<path d="M140 118L150 140L160 118M150 140V218" stroke="${ink}" stroke-width="1" fill="none"/><circle cx="150" cy="160" r="1.6" fill="${ink}"/><circle cx="150" cy="185" r="1.6" fill="${ink}"/>`+
+sh("M126 216Q150 222 174 216Q192 380 202 545L158 545L150 320L142 545L98 545Q108 380 126 216Z",p.main2)+`<path d="M126 216Q150 222 174 216" stroke="${ink}" stroke-width="2.5" fill="none"/>`+
+limb("M120 128Q108 180 112 230",p.main,15)+limb("M112 232Q112 248 114 258",skin,10)+hand(114,264)+use("i-watch",102,236,22)+limb("M180 128Q196 175 182 226",p.main,15)+limb("M182 228Q178 236 172 242",skin,10)}
+else if(k==="star"){g=shadow+sh(legL,skin)+sh(legR,skin)+heels(p.shoe)+
+head(sh("M132 68Q132 44 150 44Q168 44 168 68Q176 100 172 130Q180 160 170 176Q166 150 162 120Q160 90 158 70Q150 56 142 70Q140 90 138 120Q134 150 130 176Q120 160 128 130Q124 100 132 68Z",p.hair),sh("M134 64Q136 44 150 44Q164 44 166 64Q158 50 146 54Q140 56 134 64Z",p.hair),1)+
+use("i-shades",129,40,42)+`<circle cx="134" cy="80" r="2.4" fill="#d9b56c"/><circle cx="166" cy="80" r="2.4" fill="#d9b56c"/>`+
+sh("M118 124Q150 110 182 124L178 150Q150 158 122 150Z",skin)+
+sh("M126 130Q150 142 174 130L171 205Q184 300 196 548Q150 558 104 548Q114 300 129 205Z",p.main)+
+`<path d="M132 130L136 117M168 130L164 117" stroke="${p.main2}" stroke-width="1.6"/>`+
+`<g clip-path="url(#slit)">${sh(legR,skin)}</g><path d="M164 362Q166 455 176 548" stroke="${ink}" stroke-width="1.1" fill="none"/>`+
+limb("M121 128Q110 190 116 252",skin,11)+hand(116,258)+limb("M179 128Q200 170 196 214",skin,11)+use("i-clutch",182,206,52)}
+else{g=shadow+sh(legL,skin)+sh(legR,skin)+flats(p.shoe,538)+`<path d="M114 548H144M149 548H180" stroke="${ink}" stroke-width="1"/>`+
+head(sh("M164 52Q188 66 182 112Q176 92 162 64Z",p.hair),sh("M133 66Q134 44 150 44Q166 44 167 66Q160 52 150 52Q140 52 133 66Z",p.hair),0)+
+sh("M126 122Q150 116 174 122L174 272L126 272Z","#fbfaf6")+
+sh("M126 262Q150 268 174 262Q180 400 174 540L156 540L151 330L147 540L128 540Q120 400 126 262Z",p.main2)+`<path d="M138 300V330M162 300V330" stroke="#dfe8f2" stroke-width="1" opacity=".8"/>`+
+sh("M114 124Q130 116 142 118L150 175L146 290L116 284L110 170Z",p.main)+sh("M186 124Q170 116 158 118L150 175L154 290L184 284L190 170Z",p.main)+
+`<path d="M142 118L136 150L150 175M158 118L164 150L150 175M120 240H138M162 240H180" stroke="${ink}" stroke-width="1" fill="none"/>`+
+limb("M117 128Q102 196 108 262",p.main,16)+hand(108,268)+use("i-gift",74,258,62)+limb("M183 128Q198 196 192 262",p.main,16)+hand(192,268)+use("i-watch",181,242,20)}
+const notes=PER[k].notes.map(([t,x,y,px,py])=>`<path d="M${x+(x<180?4:-4)} ${y-4}L${px} ${py}" stroke="#a8324a" stroke-width=".9" fill="none"/><circle cx="${px}" cy="${py}" r="2" fill="#a8324a"/><text x="${x}" y="${y}" text-anchor="${x<180?"end":"start"}" class="note">${esc(t[lang])}</text>`).join("");
+const sw=[p.main,p.main2,p.hair].map((c,i)=>`<rect x="${14+i*26}" y="566" width="20" height="20" rx="3" fill="${c}" stroke="#d8c3bb" filter="url(#wash)"/>`).join("");
+return`<svg viewBox="0 0 420 600" role="img" aria-label="${esc(PER[k].name[lang])}"><rect width="420" height="600" fill="#fffaf6"/><g transform="translate(30 0)"><text x="0" y="30" class="note big">Look 01 · ${esc(PER[k].name[lang])}</text><g transform="translate(30 0)">${g}</g>${notes}${sw}<text x="96" y="581" class="note">${lang==="vi"?"bảng màu":"palette"}</text></g></svg>`}
+function resultHTML(){
+const s=scores(),k=pkey(s),P=PER[k];
+const rows=[["green",D("Sống xanh","Green values")],["status",D("Đẳng cấp","Status")],["value",D("Đáng đồng tiền","Value for money")],["risk",D("Lo hàng giả","Fake worries")]];
+const riskLine=s.risk>4.5?D("Bạn khá cẩn trọng với hàng giả, nên thường ưu tiên nơi bán có kiểm định rõ ràng.","You are wary of fakes, so you tend to stick to sellers with clear authentication."):D("Bạn khá tự tin khi chọn nơi mua đồ hiệu secondhand.","You feel fairly confident choosing where to buy pre-loved luxury.");
+return'<div class="res-grid"><figure class="sheet">'+figure(k)+'</figure><div class="res-text"><p class="small">'+(lang==="vi"?"Nhân vật của bạn":"Your character")+'</p><h3 class="pname">'+esc(P.name[lang])+'</h3><p class="ptag">'+esc(P.tag[lang])+'</p><p>'+esc(P.desc[lang])+' '+esc(riskLine[lang])+'</p><p><b>'+(lang==="vi"?"Món tủ: ":"Signature pieces: ")+'</b>'+esc(P.pieces[lang])+'</p><div class="bars">'+
+rows.map(([key,l])=>'<div class="brow"><span>'+esc(l[lang])+'</span><span class="track"><i style="width:'+Math.round((s[key]-1)/6*100)+'%"></i></span><b>'+fmt(s[key])+'</b></div>').join("")+
+'</div><p class="small">'+(lang==="vi"?"Điểm trung bình trên thang 1-7, tính từ câu trả lời của bạn. Nhân vật chỉ mang tính giải trí, không ảnh hưởng đến kết quả nghiên cứu.":"Average scores on the 1-7 scale, from your answers. The character is just for fun and does not affect the research results.")+'</p><div class="haul">'+QSTEPS.map(q=>ico(q.ic)).join("")+'</div></div></div>'}
+
 function render(){
 document.documentElement.lang=lang;
 document.getElementById("promo").textContent=tx("promo");document.getElementById("sub").textContent=tx("sub");
-document.getElementById("foot").innerHTML='<span><b>The Pre-loved Edit</b> · '+esc(tx("f1"))+'</span><span>'+esc(tx("f2"))+'</span>';
+document.getElementById("foot").innerHTML='<span><b>The Pre-loved Edit</b> · '+esc(tx("f1"))+'</span>';
 for(const b of document.querySelectorAll(".langs button"))b.setAttribute("aria-pressed",b.dataset.l===lang);
 const s=STEPS[step];let h="";
 if(s.k==="welcome"){
 h='<section class="hero">'+scene()+'</section><div class="wrap"><div class="card welcome"><h1>'+tx("title")+'</h1><p class="lead">'+tx("lead")+'</p>'+
-(lang==="vi"?'<p>Mình là Xuân Trang, sinh viên Trường Đại học Quốc tế, ĐHQG TP.HCM. Khảo sát này thuộc đề tài môn Phương pháp nghiên cứu kinh doanh, tìm hiểu lý do mọi người mua đồ hiệu secondhand.</p>':'<p>I am Xuan Trang, a student at International University, VNU-HCM. This survey is part of a Business Research Methods project on why people buy pre-loved luxury.</p>')+
+(lang==="vi"?'<p>Mình là Xuân Trang, sinh viên Trường Đại học Quốc tế - ĐHQG TP.HCM. Khảo sát này thuộc đề tài môn Phương pháp nghiên cứu kinh doanh, tìm hiểu lý do mọi người mua đồ hiệu secondhand.</p>':'<p>I am Xuan Trang, a student at International University - VNU-HCM. This survey is part of a Business Research Methods project on why people buy pre-loved luxury.</p>')+
 '<p class="def">'+DEF[lang]+'</p><ul class="facts">'+(lang==="vi"?'<li>Mất khoảng 8-10 phút, gồm 10 quầy ngắn.</li><li>Không có câu trả lời đúng hay sai, bạn cứ chọn theo suy nghĩ thật của mình.</li><li>Bạn có thể dừng lại bất cứ lúc nào.</li><li>Khảo sát không hỏi tên, email hay số điện thoại. Kết quả chỉ được tổng hợp theo nhóm.</li>':'<li>About 8-10 minutes, ten short counters.</li><li>There are no right or wrong answers; choose what is closest to you.</li><li>Taking part is voluntary; you can stop at any time.</li><li>No names, emails or phone numbers are collected. Answers are reported only for groups.</li>')+'</ul>'+
 (already?'<p class="small">'+tx("again")+'</p>':"")+
 '<label class="consent"><input type="checkbox" id="agree"'+(agreed?" checked":"")+'><span>'+tx("agree")+'</span></label>'+
@@ -301,8 +396,8 @@ else if(s.k==="review"){
 h='<div class="wrap"><div class="card" style="margin-top:28px"><h2>'+tx("review")+'</h2><p class="lead">'+tx("reviewLead")+'</p><div class="bagGrid">'+QSTEPS.map(q=>{const n=q.qs.filter(has).length;return'<div class="piece'+(n<q.qs.length?" short":"")+'">'+ico(q.ic)+'<b>'+esc(q.dep[lang])+'</b><span>'+esc(q.ti[lang])+' · '+n+'/'+q.qs.length+' '+tx("answered")+'</span><button type="button" data-jump="'+STEPS.indexOf(q)+'">'+tx("edit")+'</button></div>'}).join("")+'</div>'+
 '<p class="msg" id="msg">'+esc(status)+'</p><div class="nav"><button class="btn ghost" id="back" type="button">'+tx("back")+'</button><button class="btn" id="go" type="button"'+(QSTEPS.every(full)?"":" disabled")+'>'+tx("submit")+'</button></div></div></div>'}
 else if(s.k==="done"){
-h='<div class="wrap"><div class="card done" style="margin-top:28px">'+ico("i-gift","gift")+'<h2>'+tx("saved")+'</h2><p class="lead">'+tx("savedLead")+'</p><div class="haul">'+QSTEPS.map(q=>ico(q.ic)).join("")+'</div>'+
-(code?'<p style="text-align:left">'+tx("code")+'</p><textarea id="codebox" readonly>'+esc(code)+'</textarea><div class="nav"><span></span><button class="btn" id="cp" type="button">'+tx("copy")+'</button></div>':"")+'</div></div>'}
+h='<div class="wrap"><div class="card result" style="margin-top:28px"><h2>'+tx("saved")+'</h2><p class="lead">'+tx("savedLead")+'</p>'+resultHTML()+
+(code?'<p>'+tx("code")+'</p><textarea id="codebox" readonly>'+esc(code)+'</textarea><div class="nav"><span></span><button class="btn" id="cp" type="button">'+tx("copy")+'</button></div>':"")+'</div></div>'}
 else{h='<div class="wrap"><div class="card" style="margin-top:28px"><h2>'+tx("outT")+'</h2><p class="lead">'+tx("outL")+'</p><div class="nav"><button class="btn ghost" id="restart" type="button">'+tx("restart")+'</button></div></div></div>'}
 view.innerHTML=h;rail();
 if(owner&&s.k==="welcome")fillPanel();
