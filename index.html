@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Khảo sát nghiên cứu sinh viên về đồ hiệu secondhand / Student research survey on pre-loved luxury in Vietnam">
+<title>Pre-loved Luxury Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and glamorous: a boutique visit, not a web form
+   IDEA an imaginary maison, "The Pre-loved Edit": the welcome is its lit shop window, each survey part is a counter, finishing a part puts that piece in your bag
+   PICTURE a night shop window with three arches of drawn pieces on marble plinths; on each part a single piece on its plinth beside the questions; the rail of ten pieces is the progress
+   COLOUR blush-white paper, bordeaux facade and selected states, champagne gold trim; night = bordeaux-black
+   TYPE Bodoni Moda for the wordmark, titles and numerals + Jost for text
+   LAYOUT promo bar, centred wordmark, sticky rail of pieces; laptop: plinth left, questions right; phone: piece beside its title, questions below */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f1,#140810);--paper:light-dark(#ffffff,#1f0f17);--ink:light-dark(#26101a,#f6e4e0);--muted:light-dark(#7a5560,#c9a9b0);--wine:light-dark(#5b0f24,#4a0c1d);--wineInk:#fff4f1;--gold:light-dark(#a7803a,#d9b56c);--line:light-dark(#eed8d3,#3e222b);--blush:light-dark(#f6e0dc,#2a131c);--pick:light-dark(#5b0f24,#e9c3c9);--pickInk:light-dark(#fff4f1,#26101a);--err:light-dark(#b3261e,#ff9b92)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,.num,.wm{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.promo{background:var(--wine);color:#f3d6d9;font-size:13px;text-align:center;padding:8px 16px}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px max(16px,3vw)}
+.wm{font-size:clamp(20px,3vw,30px);letter-spacing:.16em;text-transform:uppercase;text-align:center;display:block;line-height:1.1}
+.sub{display:block;text-align:center;font-size:13px;color:var(--muted)}
+.langs{justify-self:end;display:flex;gap:4px}
+.langs button{font:500 14px Jost,sans-serif;min-height:40px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--wine);color:var(--wineInk);border-color:var(--wine)}
+.rail{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.rail-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:8px max(16px,3vw);overflow-x:auto;scrollbar-width:none}
+.slot{flex:1 0 64px;display:grid;justify-items:center;gap:2px;background:none;border:0;padding:4px 2px;color:var(--muted);font:500 12px/1.2 Jost,sans-serif;cursor:pointer;border-radius:12px}
+.slot:disabled{cursor:default}
+.slot .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper)}
+.slot svg{width:34px;height:34px}
+.slot.todo svg{filter:grayscale(1);opacity:.3}
+.slot.cur .ic{border:2px solid var(--gold)}
+.slot.cur{color:var(--ink)}
+.slot.got .ic{background:var(--blush);border-color:var(--gold)}
+.slot.pop .ic{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:translateY(-26px) scale(.6)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.slot.pop .ic{animation:none}}
+.slot:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{flex:none;padding-left:10px;font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+.count b{font-family:"Bodoni Moda",serif;font-size:22px;color:var(--gold);display:block;line-height:1}
+.hero{position:relative;height:clamp(250px,36vw,440px);background:#3c0815;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw) 56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,40px)}
+.welcome{max-width:780px;margin:-56px auto 0;position:relative}
+.welcome h1{font-size:clamp(32px,4.6vw,48px);margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 22px}
+.def{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 22px;font-size:16px}
+ul.facts{padding-left:20px;margin:0 0 8px}
+ul.facts li{margin:4px 0}
+.dept{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start;padding-top:28px}
+.display{position:sticky;top:96px;background:var(--blush);border-radius:20px;padding:22px 22px 26px;text-align:center}
+.display svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.dnum{font-size:13px;color:var(--muted);margin-top:10px}
+.dname{font-family:"Bodoni Moda",serif;font-weight:700;font-size:24px;line-height:1.1;margin:6px 0 6px}
+.dnote{font-size:14px;color:var(--muted);margin:0}
+.card h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 8px}
+fieldset{border:0;margin:0;padding:22px 0;border-top:1px solid var(--line)}
+fieldset:first-of-type{border-top:0;padding-top:4px}
+legend{float:left;width:100%;padding:0;font-weight:500;margin-bottom:14px;display:flex;gap:12px}
+legend+*{clear:both}
+legend .num{font-size:22px;color:var(--gold);flex:none;width:1.6em}
+.ind{margin-left:47px}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.scale input,.opts input{position:absolute;opacity:0;pointer-events:none}
+.scale label{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font:500 16px Jost,sans-serif;background:var(--bg);transition:background .15s,border-color .15s}
+.scale label:hover,.opts label:hover{border-color:var(--gold)}
+.scale input:checked+label,.opts input:checked+label{background:var(--pick);color:var(--pickInk);border-color:var(--pick)}
+.scale input:focus-visible+label,.opts input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-top:6px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.opts label::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;opacity:.6}
+.opts input[type=checkbox]+label::before{border-radius:4px}
+.opts input:checked+label::before{background:currentColor;opacity:1;box-shadow:inset 0 0 0 3px var(--pick)}
+select{font:16px Jost,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(220px,100%)}
+.miss legend{color:var(--err)}
+.miss .scale label,.miss .opts label,.miss select{border-color:var(--err)}
+.msg{color:var(--err);font-size:15px;min-height:1.5em;margin:12px 0 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{font:600 16px Jost,sans-serif;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:var(--wineInk);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--wine)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+summary{cursor:pointer;font-weight:500}
+.small{font-size:14px;color:var(--muted)}
+.bagGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin:8px 0 4px}
+.piece{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center}
+.piece svg{width:56px;height:56px;grid-row:span 3}
+.piece b{font-family:"Bodoni Moda",serif;font-size:17px;line-height:1.15}
+.piece span{font-size:13px;color:var(--muted)}
+.piece button{justify-self:start;font:500 14px Jost,sans-serif;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer;min-height:32px}
+.piece.short{border-color:var(--err)}
+textarea{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink)}
+.panel{margin-top:28px;border:1px dashed var(--gold);border-radius:14px;padding:18px}
+.panel .num{font-size:40px;color:var(--gold)}
+.done{text-align:center}
+.done .gift{width:min(220px,60%);height:auto}
+.done h2{font-size:clamp(32px,4.6vw,48px)}
+.haul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+.haul svg{width:52px;height:52px;background:var(--blush);border-radius:50%;padding:6px}
+.foot{border-top:1px solid var(--line);background:var(--paper);font-size:13px;color:var(--muted)}
+.foot-in{max-width:1180px;margin:0 auto;padding:22px max(16px,3vw);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot b{font-family:"Bodoni Moda",serif;color:var(--ink);font-size:15px}
+@media (max-width:860px){
+.dept{grid-template-columns:1fr;gap:16px}
+.display{position:static;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left;padding:14px 18px}
+.display svg{grid-row:span 3;max-width:96px}
+.dname{font-size:20px;margin:0}
+}
+@media (max-width:600px){
+.top-in{grid-template-columns:1fr auto}
+.top-in>.sp{display:none}
+.wm{text-align:left;letter-spacing:.06em;font-size:19px;white-space:nowrap}
+.sub{text-align:left}
+.slot{flex:0 0 52px;font-size:0}
+.slot.cur{font-size:11px;flex-basis:76px}
+.count b{font-size:18px}
+.welcome{margin-top:-28px}
+.ind{margin-left:0}
+legend{flex-direction:column;gap:2px}
+.scale{gap:4px}
+.scale label{min-height:44px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e1a8"/><stop offset="1" stop-color="#b3843a"/></linearGradient>
+<linearGradient id="gRose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1c6c4"/><stop offset="1" stop-color="#bf7480"/></linearGradient>
+<linearGradient id="gBord" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a2443"/><stop offset="1" stop-color="#4a0c1d"/></linearGradient>
+<linearGradient id="gBlack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a3f44"/><stop offset="1" stop-color="#0f0a0c"/></linearGradient>
+<linearGradient id="gTan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcab74"/><stop offset="1" stop-color="#8a5529"/></linearGradient>
+<linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1d36"/><stop offset="1" stop-color="#1a0910"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6f8"/><stop offset="1" stop-color="#e7c3cd"/></linearGradient>
+<linearGradient id="gMarble" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4ebe8"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#dccfcb"/></linearGradient>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e1832"/><stop offset="1" stop-color="#3a0814"/></linearGradient>
+<radialGradient id="gWin" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#efc6c0"/></radialGradient>
+<linearGradient id="gSpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0510"/><stop offset="1" stop-color="#4a0c1d"/></linearGradient>
+<symbol id="i-perfume" viewBox="0 0 120 120"><rect x="47" y="14" width="26" height="22" rx="4" fill="url(#gGold)"/><rect x="53" y="36" width="14" height="9" fill="#a37a32"/><path d="M26 54Q26 46 34 46H86Q94 46 94 54V100Q94 110 84 110H36Q26 110 26 100Z" fill="url(#gGlass)" stroke="#d9b56c" stroke-width="1.5"/><path d="M28 70H92V100Q92 108 84 108H36Q28 108 28 100Z" fill="url(#gRose)" opacity=".9"/><rect x="43" y="76" width="34" height="18" rx="2" fill="#fffaf5" stroke="#d9b56c"/><path d="M50 85H70" stroke="#a37a32" stroke-width="2"/><path d="M34 54V96" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></symbol>
+<symbol id="i-bag" viewBox="0 0 120 120"><path d="M40 46C40 18 80 18 80 46" fill="none" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/><path d="M24 46H96Q101 46 102 51L107 101Q107 108 100 108H20Q13 108 13 101L18 51Q19 46 24 46Z" fill="url(#gRose)"/><path d="M90 46H96Q101 46 102 51L107 101Q107 108 100 108H94Z" fill="#7a2a3a" opacity=".22"/><path d="M18 51Q19 46 24 46H96Q101 46 102 51L103 64H17Z" fill="#fff" opacity=".22"/><path d="M17 64H103" stroke="#8c3c4c" stroke-opacity=".35"/><rect x="52" y="58" width="16" height="13" rx="2.5" fill="url(#gGold)"/><rect x="57" y="62" width="6" height="5" rx="1.5" fill="#6f4f1c"/><path d="M22 54V98" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></symbol>
+<symbol id="i-pearl" viewBox="0 0 120 120"><path d="M18 20Q60 100 102 20" fill="none" stroke="#c9b7ad" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 10.5" transform="translate(1 1.5)"/><path d="M18 20Q60 100 102 20" fill="none" stroke="#fbf4ee" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 10.5"/><path d="M60 64L72 80L60 100L48 80Z" fill="url(#gRose)" stroke="url(#gGold)" stroke-width="3"/><path d="M60 68L66 80L60 92" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></symbol>
+<symbol id="i-heel" viewBox="0 0 120 120"><path d="M8 98Q8 87 22 85L50 79Q64 76 74 63L90 45Q96 39 103 41Q108 44 106 52L101 72L103 104H97L92 75Q80 85 62 90L24 100Q12 103 8 98Z" fill="url(#gBlack)"/><path d="M42 82Q60 78 72 66L86 50Q92 45 98 47" fill="none" stroke="#c98f94" stroke-width="3" stroke-linecap="round"/><path d="M12 92Q14 88 22 87L48 82" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><path d="M10 99Q12 102 24 100L62 90Q80 85 92 75" fill="none" stroke="#c69b5b" stroke-width="2"/></symbol>
+<symbol id="i-watch" viewBox="0 0 120 120"><rect x="47" y="6" width="26" height="36" rx="7" fill="url(#gTan)"/><rect x="47" y="78" width="26" height="36" rx="7" fill="url(#gTan)"/><circle cx="60" cy="96" r="2" fill="#5a3517"/><circle cx="60" cy="104" r="2" fill="#5a3517"/><rect x="86" y="55" width="7" height="10" rx="2" fill="url(#gGold)"/><circle cx="60" cy="60" r="28" fill="url(#gGold)"/><circle cx="60" cy="60" r="22" fill="#fffaf3"/><path d="M60 41V45M60 75V79M41 60H45M75 60H79" stroke="#6f4f1c" stroke-width="2.5" stroke-linecap="round"/><path d="M60 60V46M60 60L70 65" stroke="#26101a" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="60" r="2.5" fill="#5b0f24"/><path d="M45 50Q50 42 60 40" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></symbol>
+<symbol id="i-shades" viewBox="0 0 120 120"><path d="M14 52L5 47M106 52L115 47" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/><path d="M53 56Q60 49 67 56" fill="none" stroke="url(#gGold)" stroke-width="3.5"/><rect x="12" y="46" width="42" height="32" rx="15" fill="url(#gLens)" stroke="url(#gGold)" stroke-width="3"/><rect x="66" y="46" width="42" height="32" rx="15" fill="url(#gLens)" stroke="url(#gGold)" stroke-width="3"/><path d="M20 66L34 52M74 66L88 52" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></symbol>
+<symbol id="i-clutch" viewBox="0 0 120 120"><path d="M26 42Q60 4 94 42" fill="none" stroke="url(#gGold)" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="12" y="42" width="96" height="54" rx="7" fill="url(#gBord)"/><path d="M12 49Q12 42 19 42H101Q108 42 108 49L60 76Z" fill="#fff" opacity=".14"/><path d="M14 46L60 74L106 46" fill="none" stroke="#2a0510" stroke-opacity=".5" stroke-width="1.5"/><circle cx="60" cy="74" r="6" fill="url(#gGold)"/><path d="M18 56V88" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".3"/></symbol>
+<symbol id="i-loupe" viewBox="0 0 120 120"><path d="M10 74H44L54 86L44 98H10Z" fill="#fffaf5" stroke="#d9b56c" stroke-width="2"/><circle cx="46" cy="86" r="3" fill="none" stroke="#a37a32" stroke-width="1.5"/><path d="M16 82H34M16 90H30" stroke="#c9a9b0" stroke-width="2"/><path d="M90 66L108 92" stroke="url(#gBlack)" stroke-width="11" stroke-linecap="round"/><circle cx="70" cy="42" r="26" fill="url(#gGlass)" stroke="url(#gGold)" stroke-width="7"/><path d="M58 46H82" stroke="#5b0f24" stroke-width="2" stroke-dasharray="3 3"/><path d="M58 32Q63 25 72 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-gift" viewBox="0 0 120 120"><path d="M44 40C44 16 76 16 76 40" fill="none" stroke="url(#gGold)" stroke-width="4"/><path d="M38 40L47 25L55 38L62 22L70 38L78 27L84 40Z" fill="#fffaf5" stroke="#eed8d3"/><path d="M24 38H96L102 110H18Z" fill="url(#gRose)"/><path d="M84 38H96L102 110H90Z" fill="#7a2a3a" opacity=".2"/><path d="M38 72H82" stroke="#fffaf5" stroke-width="2"/><path d="M50 79H70" stroke="#fffaf5" stroke-width="1.5"/><path d="M60 56Q50 46 46 54Q44 62 60 60Q76 62 74 54Q70 46 60 56Z" fill="url(#gBord)"/></symbol>
+<symbol id="i-loafer" viewBox="0 0 120 120"><path d="M8 92Q8 74 30 70L64 64Q76 62 84 54Q92 49 104 53Q112 57 112 72V90Q112 97 104 97H16Q8 97 8 92Z" fill="url(#gTan)"/><path d="M8 93Q9 101 18 101H104Q112 101 112 93" fill="none" stroke="#3a2412" stroke-width="5" stroke-linecap="round"/><path d="M24 75Q40 67 64 67" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="54" y="60" width="20" height="6" rx="3" fill="url(#gGold)" transform="rotate(-12 64 63)"/><path d="M84 56Q94 52 104 56" fill="none" stroke="#5a3517" stroke-width="2"/></symbol>
+</defs>
+</svg>
+<div class="promo" id="promo"></div>
+<header class="top">
+<div class="top-in">
+<span class="sp"></span>
+<div><span class="wm">The Pre-loved Edit</span><span class="sub" id="sub"></span></div>
+<div class="langs" role="group" aria-label="Language"><button type="button" id="lang-vi" data-l="vi">VI</button><button type="button" id="lang-en" data-l="en">EN</button></div>
+</div>
+</header>
+<nav class="rail" aria-label="Progress"><div class="rail-in" id="rail"></div></nav>
+<div id="view" aria-live="polite"></div>
+<footer class="foot"><div class="foot-in" id="foot"></div></footer>
+<script>
+{
+/* ====== SETUP for GitHub Pages: paste your Google Apps Script web app URL here (see README.md) ====== */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxD7tsxr-Lr3kUv6ZImIlzglsvhgcnW-3ex00rMw3igdEvCEc0iETPfeiLQfnDsGNFJ9Q/exec";
+/* ================================================================================================== */
+const T={
+vi:{promo:"Khảo sát nghiên cứu của sinh viên · Ẩn danh · 8–10 phút · Không bán hàng",sub:"Khảo sát về đồ hiệu secondhand",title:"Đồ hiệu secondhand: mua vì môi trường hay vì phong cách?",lead:"Cửa hàng này chỉ là hình minh hoạ cho bài khảo sát. Bạn sẽ đi qua 10 quầy, mỗi quầy có vài câu hỏi ngắn. Trả lời xong quầy nào, món đồ ở quầy đó sẽ vào bộ sưu tập của bạn.",next:"Tiếp tục",back:"Quay lại",start:"Bắt đầu",submit:"Gửi câu trả lời",miss:"Bạn còn sót vài câu (đánh dấu màu đỏ), trả lời giúp mình nhé.",agree:"Tôi đã đọc thông tin ở trên, đủ 18 tuổi và đồng ý tham gia.",sd:"Hoàn toàn không đồng ý",sa:"Hoàn toàn đồng ý",edit:"Sửa",review:"Kiểm tra lại trước khi gửi",reviewLead:"Đây là các quầy bạn đã đi qua. Muốn đổi câu trả lời ở quầy nào thì bấm “Sửa”.",answered:"câu đã trả lời",counter:"Quầy",bag:"Bộ sưu tập",addNote:"Trả lời xong quầy này để nhận {i}.",saved:"Cảm ơn bạn!",savedLead:"Câu trả lời của bạn đã được ghi lại. Cảm ơn bạn đã dành thời gian giúp mình hoàn thành đề tài!",code:"Trang chưa lưu được câu trả lời tự động. Bạn bấm “Sao chép” rồi gửi đoạn mã bên dưới cho mình nhé.",copy:"Sao chép",copied:"Đã sao chép",outT:"Cảm ơn bạn đã ghé qua!",outL:"Khảo sát này dành cho người đang sống ở Việt Nam, sinh từ năm 1981 đến 2008, và đã mua hoặc từng nghiêm túc tính mua đồ hiệu secondhand trong 12 tháng qua. Rất tiếc lần này bạn chưa thuộc nhóm phù hợp.",again:"Bạn đã gửi câu trả lời trước đó rồi. Nếu gửi lại, câu trả lời mới sẽ được tính là một lượt riêng.",restart:"Làm lại từ đầu",yr:"Chọn năm sinh",sources:"Nguồn thang đo (dành cho giảng viên và người nghiên cứu)",saving:"Đang gửi…",f1:"Người thực hiện: Trần Nguyễn Xuân Trang · Môn Phương pháp nghiên cứu kinh doanh · Trường Đại học Quốc tế – ĐHQG TP.HCM",f2:"“The Pre-loved Edit” chỉ là tên minh hoạ cho khảo sát học thuật này: không phải cửa hàng thật, không bán hàng và không liên quan đến thương hiệu nào."},
+en:{promo:"Student research survey · Anonymous · 8–10 minutes · Nothing for sale",sub:"A survey on pre-loved luxury",title:"Pre-loved luxury: for the planet, or for the look?",lead:"Take a stroll through the ten counters of this imaginary boutique. Each counter is a few short questions; finish one and its piece goes into your bag.",next:"Add to bag & continue",back:"Back",start:"Step inside",submit:"Complete your visit",miss:"Please answer the highlighted questions.",agree:"I have read the information above, I am 18 or older, and I agree to take part.",sd:"Strongly disagree",sa:"Strongly agree",edit:"Edit",review:"Your bag",reviewLead:"Check the pieces in your bag. You can go back to any counter to change an answer.",answered:"answered",counter:"Counter",bag:"Your bag",addNote:"Finish this counter to add the {i} to your bag.",saved:"Thank you!",savedLead:"Your bag holds all ten pieces and your answers have been recorded. You are helping research on sustainable consumption in Vietnam.",code:"This page could not save your answers automatically. Please copy the code below and send it to the researcher.",copy:"Copy",copied:"Copied",outT:"Thank you for stopping by",outL:"This survey is for people living in Vietnam, born between 1981 and 2008, who bought or seriously considered buying pre-loved luxury in the past 12 months. You are not in this round's target group.",again:"You have already submitted once. Submitting again will be recorded as a new response.",restart:"Start over",yr:"Select year",sources:"Measurement sources (for lecturers and researchers)",saving:"Saving…",f1:"Researcher: Tran Nguyen Xuan Trang · Business Research Methods · International University – VNU-HCM",f2:"“The Pre-loved Edit” is an illustrative name for this academic survey: it is not a real shop, sells nothing and is not linked to any brand."}};
+const LK={vi:["Hoàn toàn không đồng ý","Không đồng ý","Hơi không đồng ý","Trung lập","Hơi đồng ý","Đồng ý","Hoàn toàn đồng ý"],en:["Strongly disagree","Disagree","Somewhat disagree","Neutral","Somewhat agree","Agree","Strongly agree"]};
+const DEF={vi:"<b>Đồ hiệu secondhand</b> là những món đồ <b>chính hãng</b> của các thương hiệu cao cấp (túi xách, đồng hồ, giày, quần áo, trang sức, phụ kiện) đã có người dùng trước đó và được bán lại, ví dụ qua shop ký gửi, hội nhóm Facebook, TikTok/Instagram hoặc các trang bán lại.",en:"<b>Pre-loved luxury</b> means <b>authentic</b> luxury-brand items – bags, watches, shoes, clothing, jewellery, accessories – that had a previous owner and are resold through consignment stores, Facebook groups, TikTok/Instagram or resale platforms."};
+const o=(v,en,vi)=>({v,en,vi});
+const L=(c,en,vi,r)=>({c,t:"lik",en,vi,r:!!r});
+const D=(vi,en)=>({vi,en});
+const STEPS=[
+{k:"welcome"},
+{k:"q",id:"SCR",ic:"i-perfume",dep:D("Sảnh chính","The lobby"),it:D("lọ nước hoa","perfume"),ti:D("Vài câu hỏi nhanh","A little about you"),le:D("3 câu ngắn để xem khảo sát có phù hợp với bạn không.","Three short questions to see if the survey fits you."),qs:[
+{c:"SCR1",t:"year",en:"What year were you born?",vi:"Bạn sinh năm bao nhiêu?"},
+{c:"SCR2",t:"one",en:"In the past 12 months, have you bought, or seriously considered buying, a pre-loved luxury item?",vi:"Trong 12 tháng qua, bạn đã từng mua, hoặc từng nghiêm túc tính mua, một món đồ hiệu secondhand chưa?",opts:[o("bought","Yes, I bought one","Đã mua rồi"),o("considered","Yes, I seriously considered it","Chưa mua, nhưng đã nghiêm túc tính mua"),o("no","No","Chưa, cũng chưa từng tính mua")]},
+{c:"SCR3",t:"one",en:"Do you currently live in Vietnam?",vi:"Hiện tại bạn có đang sống ở Việt Nam không?",opts:[o("yes","Yes","Có"),o("no","No","Không")]}]},
+{k:"q",id:"GCV",ic:"i-bag",dep:D("Quầy túi xách","Handbag salon"),it:D("chiếc túi xách","top-handle bag"),ti:D("Bạn và môi trường","You and the environment"),le:D("Bạn đồng ý với từng câu dưới đây đến mức nào? (1 = hoàn toàn không đồng ý, 7 = hoàn toàn đồng ý)","How much do you agree with each statement?"),src:"Green consumption values – Haws, Winterich & Naylor (2014)",qs:[
+L("GCV1","It is important to me that the products I use do not harm the environment.","Với tôi, việc những sản phẩm mình dùng không gây hại cho môi trường là điều quan trọng."),
+L("GCV2","I consider the potential environmental impact of my actions when making many of my decisions.","Khi đưa ra quyết định, tôi thường nghĩ xem việc mình làm ảnh hưởng thế nào đến môi trường."),
+L("GCV3","My purchase habits are affected by my concern for our environment.","Sự quan tâm đến môi trường có ảnh hưởng đến thói quen mua sắm của tôi."),
+L("GCV4","I am concerned about wasting the resources of our planet.","Tôi thấy lo khi tài nguyên của trái đất bị lãng phí."),
+L("GCV5","I would describe myself as environmentally responsible.","Tôi thấy mình là người có trách nhiệm với môi trường."),
+L("GCV6","I am willing to be inconvenienced in order to take actions that are more environmentally friendly.","Tôi sẵn sàng chịu bất tiện một chút để sống thân thiện hơn với môi trường.")]},
+{k:"q",id:"GSI",ic:"i-pearl",dep:D("Quầy trang sức","Jewellery counter"),it:D("chuỗi ngọc trai","pearl necklace"),ti:D("Bạn là người như thế nào?","Who you are"),le:D("Những câu sau mô tả đúng về bạn đến mức nào? (1 = hoàn toàn không đúng, 7 = hoàn toàn đúng)","How well do these statements describe you?"),src:"Green self-identity – Sparks & Shepherd (1992); Whitmarsh & O'Neill (2010)",qs:[
+L("GSI1","I think of myself as a green consumer.","Tôi xem mình là một người tiêu dùng xanh."),
+L("GSI2","I think of myself as someone who is very concerned with environmental issues.","Tôi xem mình là người rất quan tâm đến các vấn đề môi trường."),
+L("GSI3","Being environmentally friendly is an important part of who I am.","Sống xanh là một phần quan trọng làm nên con người tôi.")]},
+{k:"q",id:"SC",ic:"i-heel",dep:D("Quầy giày","Shoe room"),it:D("đôi giày cao gót","stilettos"),ti:D("Phong cách và đẳng cấp","Style and status"),le:D("Nói chung, khi mua sắm, bạn đồng ý với từng câu sau đến mức nào?","When you shop in general, how much do you agree?"),src:"Status consumption – Eastman, Goldsmith & Flynn (1999); SC4 reverse-coded",qs:[
+L("SC1","I would buy a product just because it has status.","Tôi sẵn sàng mua một món đồ chỉ vì nó thể hiện đẳng cấp."),
+L("SC2","I am interested in new products with status.","Tôi thích tìm hiểu những sản phẩm mới thể hiện đẳng cấp."),
+L("SC3","I would pay more for a product if it had status.","Tôi sẵn sàng trả nhiều tiền hơn cho một món đồ nếu nó thể hiện đẳng cấp."),
+L("SC4","The status of a product is irrelevant to me.","Một món đồ có thể hiện đẳng cấp hay không thì cũng không quan trọng với tôi.",1),
+L("SC5","A product is more valuable to me if it has some snob appeal.","Tôi thấy một món đồ đáng giá hơn nếu nó sang chảnh và không phải ai cũng có.")]},
+{k:"q",id:"VC",ic:"i-watch",dep:D("Quầy đồng hồ","Watch counter"),it:D("chiếc đồng hồ","watch"),ti:D("Đáng đồng tiền","Value for money"),le:D("Bạn đồng ý với từng câu dưới đây đến mức nào? (1 = hoàn toàn không đồng ý, 7 = hoàn toàn đồng ý)","How much do you agree with each statement?"),src:"Value consciousness – Lichtenstein, Ridgway & Netemeyer (1993)",qs:[
+L("VC1","I am very concerned about low prices, but I am equally concerned about product quality.","Tôi rất quan tâm đến giá rẻ, nhưng cũng quan tâm không kém đến chất lượng sản phẩm."),
+L("VC2","When shopping, I compare the prices of different brands to be sure I get the best value for the money.","Khi mua sắm, tôi so sánh giá giữa các thương hiệu để chắc chắn mình mua được món đáng tiền nhất."),
+L("VC3","I always check prices to be sure I get the best value for the money I spend.","Tôi luôn xem kỹ giá để chắc rằng số tiền mình bỏ ra là xứng đáng."),
+L("VC4","When I buy products, I like to be sure that I am getting my money's worth.","Khi mua một món đồ, tôi muốn chắc chắn nó đáng với số tiền mình trả.")]},
+{k:"q",id:"PSV",ic:"i-shades",dep:D("Quầy kính mát","Eyewear bar"),it:D("cặp kính mát","sunglasses"),ti:D("Trong mắt người khác","How others see you"),le:D("Nếu sở hữu đồ hiệu secondhand, bạn nghĩ điều đó sẽ… (1 = hoàn toàn không đồng ý, 7 = hoàn toàn đồng ý)","Owning pre-loved luxury items would…"),src:"Perceived social value – Sweeney & Soutar (2001), adapted",qs:[
+L("PSV1","…help me feel accepted by others.","…giúp tôi cảm thấy mình được mọi người chấp nhận."),
+L("PSV2","…improve the way I am perceived.","…khiến người khác nhìn tôi tích cực hơn."),
+L("PSV3","…make a good impression on other people.","…giúp tôi tạo ấn tượng tốt với người khác."),
+L("PSV4","…give me social approval.","…giúp tôi được mọi người xung quanh công nhận.")]},
+{k:"q",id:"ATT",ic:"i-clutch",dep:D("Quầy clutch","Clutch corner"),it:D("chiếc clutch","clutch"),ti:D("Bạn nghĩ gì về đồ hiệu secondhand?","What you think of pre-loved"),le:D("Bạn đồng ý với từng câu dưới đây đến mức nào? (1 = hoàn toàn không đồng ý, 7 = hoàn toàn đồng ý)","How much do you agree with each statement?"),src:"Attitude – adapted from Ajzen (1991); ATT_CHK is an attention check (correct = 6)",qs:[
+L("ATT1","Buying pre-loved luxury items is a good idea.","Mua đồ hiệu secondhand là một ý hay."),
+L("ATT2","Buying pre-loved luxury items is a wise choice.","Mua đồ hiệu secondhand là một lựa chọn khôn ngoan."),
+L("ATT_CHK","To show you are reading carefully, please select \u201cAgree\u201d (6) for this statement.","Câu này để kiểm tra bạn có đang đọc kỹ không: vui lòng chọn số 6 (Đồng ý)."),
+L("ATT3","I like the idea of buying pre-loved luxury items.","Tôi thích ý tưởng mua đồ hiệu secondhand."),
+L("ATT4","Buying pre-loved luxury items is beneficial to me.","Mua đồ hiệu secondhand mang lại lợi ích cho tôi.")]},
+{k:"q",id:"AR",ic:"i-loupe",dep:D("Phòng kiểm định hàng","Authentication room"),it:D("chiếc kính lúp kiểm định","authenticator's loupe"),ti:D("Thật hay giả?","Real or fake?"),le:D("Về chuyện hàng thật – hàng giả khi mua đồ hiệu secondhand, bạn đồng ý với từng câu sau đến mức nào?","About the authenticity of pre-loved luxury, how much do you agree?"),src:"Perceived authenticity risk – adapted from the perceived-risk literature; validate in the pilot",qs:[
+L("AR1","I worry that a pre-loved luxury item I buy could be counterfeit.","Tôi lo món đồ hiệu secondhand mình mua có thể là hàng giả."),
+L("AR2","It is difficult to verify whether a pre-loved luxury item is authentic.","Rất khó để kiểm tra một món đồ hiệu secondhand có phải hàng chính hãng hay không."),
+L("AR3","Sellers of pre-loved luxury may misrepresent whether an item is authentic.","Người bán đồ hiệu secondhand có thể nói sai về việc hàng có chính hãng hay không."),
+L("AR4","Buying pre-loved luxury online carries a high risk of receiving a fake.","Mua đồ hiệu secondhand trên mạng rất dễ bị dính hàng giả.")]},
+{k:"q",id:"PI",ic:"i-gift",dep:D("Quầy gói quà","Gift wrap"),it:D("túi quà","gift bag"),ti:D("Dự định sắp tới","Your plans"),le:D("3 câu đầu: bạn đồng ý đến mức nào (1–7). Sau đó cho mình biết thêm về việc mua sắm của bạn.","How much do you agree, and what have you bought?"),src:"Purchase intention – Dodds, Monroe & Grewal (1991), adapted; PB = past behaviour",qs:[
+L("PI1","I intend to buy a pre-loved luxury item in the next 12 months.","Tôi dự định mua ít nhất một món đồ hiệu secondhand trong 12 tháng tới."),
+L("PI2","The probability that I would buy a pre-loved luxury item is high.","Nhiều khả năng tôi sẽ mua đồ hiệu secondhand."),
+L("PI3","I will consider pre-loved options the next time I shop for a luxury item.","Lần tới khi mua đồ hiệu, tôi sẽ cân nhắc chọn đồ secondhand."),
+{c:"PB1",t:"one",en:"How many pre-loved luxury items have you bought in the past 12 months?",vi:"Trong 12 tháng qua, bạn đã mua bao nhiêu món đồ hiệu secondhand?",opts:[o("0","None","Chưa mua món nào"),o("1","1","1 món"),o("2-3","2–3","2–3 món"),o("4+","4 or more","Từ 4 món trở lên")]},
+{c:"PB2",t:"multi",en:"Where have you bought or browsed pre-loved luxury? (choose all that apply)",vi:"Bạn từng mua hoặc xem đồ hiệu secondhand ở đâu? (chọn được nhiều đáp án)",opts:[o("fb","Facebook groups or pages","Hội nhóm / fanpage Facebook"),o("tiktok","TikTok Shop or livestreams","TikTok Shop hoặc livestream"),o("ig","Instagram","Instagram"),o("store","Consignment or second-hand luxury stores","Shop ký gửi / cửa hàng đồ hiệu secondhand"),o("intl","International resale platforms","Trang bán lại quốc tế"),o("ecom","Shopee, Lazada or other e-commerce","Shopee, Lazada hoặc sàn thương mại điện tử khác"),o("friends","Friends or family","Bạn bè, người quen"),o("none","None of these","Chưa từng mua hay xem ở đâu")]}]},
+{k:"q",id:"DEM",ic:"i-loafer",dep:D("Phòng thử đồ","Fitting room"),it:D("đôi giày lười","loafers"),ti:D("Đôi chút về bạn","About you"),le:D("Thông tin này chỉ dùng để so sánh giữa các nhóm người trả lời.","Used only to compare groups."),src:"Demographics",qs:[
+{c:"D1",t:"one",en:"Gender",vi:"Giới tính của bạn",opts:[o("f","Female","Nữ"),o("m","Male","Nam"),o("o","Other","Khác"),o("na","Prefer not to say","Không muốn trả lời")]},
+{c:"D2",t:"one",en:"Where do you live?",vi:"Bạn đang sống ở đâu?",opts:[o("hcm","Ho Chi Minh City","TP. Hồ Chí Minh"),o("hn","Hanoi","Hà Nội"),o("dn","Da Nang","Đà Nẵng"),o("other","Another province or city","Tỉnh/thành phố khác")]},
+{c:"D3",t:"one",en:"Main occupation",vi:"Công việc chính hiện nay của bạn",opts:[o("student","Student","Sinh viên"),o("employee","Employee","Nhân viên / người đi làm"),o("business","Business owner or self-employed","Chủ doanh nghiệp / tự kinh doanh"),o("freelance","Freelancer","Làm tự do (freelancer)"),o("other","Other","Khác")]},
+{c:"D4",t:"one",en:"Monthly personal income (VND)",vi:"Thu nhập cá nhân mỗi tháng (VNĐ)",opts:[o("<10","Under 10 million","Dưới 10 triệu"),o("10-20","10 – under 20 million","Từ 10 đến dưới 20 triệu"),o("20-40","20 – under 40 million","Từ 20 đến dưới 40 triệu"),o("40-70","40 – under 70 million","Từ 40 đến dưới 70 triệu"),o("70+","70 million or more","Từ 70 triệu trở lên"),o("na","Prefer not to say","Không muốn trả lời")]},
+{c:"D5",t:"one",en:"Highest education",vi:"Trình độ học vấn cao nhất",opts:[o("hs","High school or below","THPT trở xuống"),o("college","College / vocational","Cao đẳng / trung cấp"),o("bachelor","Bachelor's degree","Đại học"),o("post","Postgraduate","Sau đại học")]}]},
+{k:"review"},{k:"done"},{k:"out"}];
+const QSTEPS=STEPS.filter(s=>s.k==="q");
+const ALLQ=QSTEPS.flatMap(s=>s.qs);
+const NQ=QSTEPS.length;
+const IDX=k=>STEPS.findIndex(s=>s.k===k);
+let lang="vi",step=0,ans={},agreed=false,status="",already=false,owner=false,db=null,uid=null,code="",panel=null,popId="";
+const view=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tx=k=>T[lang][k];
+const ico=(id,cls)=>'<svg viewBox="0 0 120 120"'+(cls?' class="'+cls+'"':"")+' aria-hidden="true"><use href="#'+id+'" width="120" height="120"/></svg>';
+const save=()=>{try{localStorage.setItem("plsurvey-v2",JSON.stringify({lang,step,ans,agreed}))}catch(e){}};
+const has=q=>q.t==="multi"?(ans[q.c]||[]).length>0:ans[q.c]!==undefined&&ans[q.c]!=="";
+const full=s=>s.qs.every(has);
+const eligible=()=>{const y=+ans.SCR1;return y>=1981&&y<=2008&&ans.SCR2&&ans.SCR2!=="no"&&ans.SCR3==="yes"};
+const gen=()=>{const y=+ans.SCR1;return y>=1997?"GenZ":y>=1981?"Millennial":"other"};
+const ARCH=[{cx:230,w:240,it:[["i-heel",130,80,130,-28],["i-shades",72,42,72,76]]},{cx:600,w:300,it:[["i-bag",170,110,170,-24],["i-perfume",76,52,72,106]]},{cx:970,w:240,it:[["i-watch",118,84,116,-24],["i-pearl",84,46,72,76]]}];
+function scene(){const F=360;let s='<rect width="1200" height="440" fill="url(#gWall)"/>';
+for(let x=40;x<1200;x+=60)s+='<path d="M'+x+' 0V'+F+'" stroke="#fff" stroke-opacity=".035" stroke-width="20"/>';
+s+='<text x="600" y="62" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-weight="700" font-size="28" letter-spacing="8" fill="#e8c98c">THE PRE-LOVED EDIT</text><path d="M236 52H330M870 52H964" stroke="#e8c98c" stroke-width="1"/>';
+for(const a of ARCH){const r=a.w/2,x0=a.cx-r,x1=a.cx+r,yt=96,arch='M'+x0+' '+F+'V'+(yt+r)+'A'+r+' '+r+' 0 0 1 '+x1+' '+(yt+r)+'V'+F+'Z';
+s+='<path d="'+arch+'" fill="url(#gWin)"/><polygon points="'+(a.cx-16)+','+(yt+24)+' '+(a.cx+16)+','+(yt+24)+' '+(a.cx+r*.8)+','+F+' '+(a.cx-r*.8)+','+F+'" fill="url(#gSpot)" opacity=".55"/>';
+for(const [id,size,ph,pw,dx] of a.it){const px=a.cx+dx,top=F-ph;
+s+='<rect x="'+(px-pw/2)+'" y="'+top+'" width="'+pw+'" height="'+ph+'" fill="url(#gMarble)"/><ellipse cx="'+px+'" cy="'+top+'" rx="'+pw/2+'" ry="7" fill="#fff"/><ellipse cx="'+px+'" cy="'+(top+1)+'" rx="'+size*.32+'" ry="4" fill="#3a0814" opacity=".18"/><use href="#'+id+'" x="'+(px-size/2)+'" y="'+(top-size*.89)+'" width="'+size+'" height="'+size+'"/>'}
+s+='<path d="'+arch+'" fill="none" stroke="#e8c98c" stroke-width="5"/><path d="M'+(x0+10)+' '+F+'V'+(yt+r)+'A'+(r-10)+' '+(r-10)+' 0 0 1 '+(x1-10)+' '+(yt+r)+'V'+F+'" fill="none" stroke="#e8c98c" stroke-opacity=".45" stroke-width="1.5"/>'}
+s+='<rect y="'+F+'" width="1200" height="80" fill="url(#gFloor)"/><path d="M0 '+F+'H1200" stroke="#e8c98c" stroke-opacity=".7" stroke-width="2"/>';
+for(const a of ARCH)s+='<rect x="'+(a.cx-a.w/2)+'" y="'+(F+4)+'" width="'+a.w+'" height="40" fill="url(#gWin)" opacity=".06"/>';
+return'<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Shop window with a handbag, stilettos, a watch, sunglasses, perfume and a pearl necklace on marble plinths">'+s+'</svg>'}
+function rail(){const cur=STEPS[step];
+const got=QSTEPS.filter(full).length;
+document.getElementById("rail").innerHTML=QSTEPS.map(s=>{const i=STEPS.indexOf(s),f=full(s),isC=s===cur;
+return'<button type="button" class="slot '+(isC?"cur ":"")+(f?"got":"todo")+(s.id===popId?" pop":"")+'" data-jump="'+i+'"'+((f||isC)&&agreed&&cur.k!=="out"?"":" disabled")+' title="'+esc(s.dep[lang])+'"><span class="ic">'+ico(s.ic)+'</span>'+esc(s.dep[lang])+'</button>'}).join("")+'<div class="count"><b>'+got+'/'+NQ+'</b>'+tx("bag")+'</div>';
+popId="";const c=document.querySelector(".slot.cur");if(c)c.scrollIntoView({block:"nearest",inline:"center"})}
+function qHTML(q,i){const id="q-"+q.c;let body="";
+if(q.t==="lik"){body='<div class="scale ind" role="radiogroup" aria-labelledby="'+id+'-l">'+[1,2,3,4,5,6,7].map(k=>'<input type="radio" name="'+q.c+'" id="'+q.c+'-'+k+'" value="'+k+'"'+(ans[q.c]==k?" checked":"")+'><label for="'+q.c+'-'+k+'" title="'+esc(LK[lang][k-1])+'">'+k+'</label>').join("")+'</div><div class="ends ind"><span>'+tx("sd")+'</span><span>'+tx("sa")+'</span></div>'}
+else if(q.t==="year"){const ys=[];for(let y=2008;y>=1960;y--)ys.push(y);body='<div class="ind"><select id="'+q.c+'" name="'+q.c+'" aria-labelledby="'+id+'-l"><option value="">'+tx("yr")+'</option>'+ys.map(y=>'<option'+(ans[q.c]==y?" selected":"")+'>'+y+'</option>').join("")+'<option value="1959"'+(ans[q.c]=="1959"?" selected":"")+'>'+(lang==="vi"?"Trước năm 1960":"Before 1960")+'</option></select></div>'}
+else{const multi=q.t==="multi",cur=ans[q.c]||(multi?[]:"");body='<div class="opts ind">'+q.opts.map(op=>{const on=multi?cur.includes(op.v):cur===op.v;return'<input type="'+(multi?"checkbox":"radio")+'" name="'+q.c+'" id="'+q.c+'-'+op.v+'" value="'+op.v+'"'+(on?" checked":"")+'><label for="'+q.c+'-'+op.v+'">'+esc(op[lang])+'</label>'}).join("")+'</div>'}
+return'<fieldset id="'+id+'"><legend id="'+id+'-l"><span class="num">'+(i+1)+'</span><span>'+esc(q[lang])+'</span></legend>'+body+'</fieldset>'}
+function display(s){const n=QSTEPS.indexOf(s)+1;
+return'<aside class="display"><svg viewBox="0 0 160 170" aria-hidden="true"><path d="M18 170V82A62 62 0 0 1 142 82V170Z" fill="var(--paper)"/><rect x="40" y="128" width="80" height="42" fill="url(#gMarble)"/><ellipse cx="80" cy="128" rx="40" ry="6" fill="#fff"/><ellipse cx="80" cy="129" rx="30" ry="3.5" fill="#3a0814" opacity=".15"/><use href="#'+s.ic+'" x="24" y="31" width="112" height="112"/></svg><div class="dnum">'+tx("counter")+' '+n+'/'+NQ+'</div><div class="dname">'+esc(s.dep[lang])+'</div><p class="dnote">'+esc(tx("addNote").replace("{i}",s.it[lang]))+'</p></aside>'}
+function srcList(){return'<details><summary>'+tx("sources")+'</summary><ul class="facts small">'+QSTEPS.filter(s=>s.src).map(s=>'<li><b>'+s.id+'</b> · '+esc(s.src)+'</li>').join("")+'</ul></details>'}
+function render(){
+document.documentElement.lang=lang;
+document.getElementById("promo").textContent=tx("promo");document.getElementById("sub").textContent=tx("sub");
+document.getElementById("foot").innerHTML='<span><b>The Pre-loved Edit</b> · '+esc(tx("f1"))+'</span><span>'+esc(tx("f2"))+'</span>';
+for(const b of document.querySelectorAll(".langs button"))b.setAttribute("aria-pressed",b.dataset.l===lang);
+const s=STEPS[step];let h="";
+if(s.k==="welcome"){
+h='<section class="hero">'+scene()+'</section><div class="wrap"><div class="card welcome"><h1>'+tx("title")+'</h1><p class="lead">'+tx("lead")+'</p>'+
+(lang==="vi"?'<p>Mình là Xuân Trang, sinh viên Trường Đại học Quốc tế – ĐHQG TP.HCM. Khảo sát này thuộc đề tài môn Phương pháp nghiên cứu kinh doanh, tìm hiểu lý do mọi người mua đồ hiệu secondhand.</p>':'<p>I am Xuan Trang, a student at International University – VNU-HCM. This survey is part of a Business Research Methods project on why people buy pre-loved luxury.</p>')+
+'<p class="def">'+DEF[lang]+'</p><ul class="facts">'+(lang==="vi"?'<li>Mất khoảng 8–10 phút, gồm 10 quầy ngắn.</li><li>Không có câu trả lời đúng hay sai, bạn cứ chọn theo suy nghĩ thật của mình.</li><li>Bạn có thể dừng lại bất cứ lúc nào.</li><li>Khảo sát không hỏi tên, email hay số điện thoại. Kết quả chỉ được tổng hợp theo nhóm.</li>':'<li>About 8–10 minutes, ten short counters.</li><li>There are no right or wrong answers; choose what is closest to you.</li><li>Taking part is voluntary; you can stop at any time.</li><li>No names, emails or phone numbers are collected. Answers are reported only for groups.</li>')+'</ul>'+
+(already?'<p class="small">'+tx("again")+'</p>':"")+
+'<label class="consent"><input type="checkbox" id="agree"'+(agreed?" checked":"")+'><span>'+tx("agree")+'</span></label>'+
+'<div class="nav"><span></span><button class="btn" id="go" type="button"'+(agreed?"":" disabled")+'>'+tx("start")+'</button></div>'+srcList()+(owner?panelHTML():"")+'</div></div>'}
+else if(s.k==="q"){
+h='<div class="wrap"><div class="dept">'+display(s)+'<section class="card"><h2>'+esc(s.ti[lang])+'</h2><p class="lead">'+esc(s.le[lang])+'</p>'+(s.id==="PSV"||s.id==="ATT"?'<p class="def">'+DEF[lang]+'</p>':"")+s.qs.map(qHTML).join("")+
+'<p class="msg" id="msg"></p><div class="nav"><button class="btn ghost" id="back" type="button">'+tx("back")+'</button><button class="btn" id="go" type="button">'+tx("next")+'</button></div></section></div></div>'}
+else if(s.k==="review"){
+h='<div class="wrap"><div class="card" style="margin-top:28px"><h2>'+tx("review")+'</h2><p class="lead">'+tx("reviewLead")+'</p><div class="bagGrid">'+QSTEPS.map(q=>{const n=q.qs.filter(has).length;return'<div class="piece'+(n<q.qs.length?" short":"")+'">'+ico(q.ic)+'<b>'+esc(q.dep[lang])+'</b><span>'+esc(q.ti[lang])+' · '+n+'/'+q.qs.length+' '+tx("answered")+'</span><button type="button" data-jump="'+STEPS.indexOf(q)+'">'+tx("edit")+'</button></div>'}).join("")+'</div>'+
+'<p class="msg" id="msg">'+esc(status)+'</p><div class="nav"><button class="btn ghost" id="back" type="button">'+tx("back")+'</button><button class="btn" id="go" type="button"'+(QSTEPS.every(full)?"":" disabled")+'>'+tx("submit")+'</button></div></div></div>'}
+else if(s.k==="done"){
+h='<div class="wrap"><div class="card done" style="margin-top:28px">'+ico("i-gift","gift")+'<h2>'+tx("saved")+'</h2><p class="lead">'+tx("savedLead")+'</p><div class="haul">'+QSTEPS.map(q=>ico(q.ic)).join("")+'</div>'+
+(code?'<p style="text-align:left">'+tx("code")+'</p><textarea id="codebox" readonly>'+esc(code)+'</textarea><div class="nav"><span></span><button class="btn" id="cp" type="button">'+tx("copy")+'</button></div>':"")+'</div></div>'}
+else{h='<div class="wrap"><div class="card" style="margin-top:28px"><h2>'+tx("outT")+'</h2><p class="lead">'+tx("outL")+'</p><div class="nav"><button class="btn ghost" id="restart" type="button">'+tx("restart")+'</button></div></div></div>'}
+view.innerHTML=h;rail();
+if(owner&&s.k==="welcome")fillPanel();
+save()}
+function check(){const s=STEPS[step];let first=null;for(const q of s.qs){const f=document.getElementById("q-"+q.c),ok=has(q);f.classList.toggle("miss",!ok);if(!ok&&!first)first=f}
+if(first){document.getElementById("msg").textContent=tx("miss");first.scrollIntoView({behavior:"smooth",block:"center"});return false}return true}
+function go(n){step=n;status="";render();window.scrollTo({top:0,behavior:"smooth"})}
+async function submit(){
+const rid=(()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2)}})();
+const rec={respondentId:rid,answers:ans,lang,generation:gen(),attentionPass:ans.ATT_CHK==6,submittedAt:new Date().toISOString(),version:1};
+status=tx("saving");document.getElementById("msg").textContent=status;document.getElementById("go").disabled=true;
+const finish=()=>{code="";already=true;try{localStorage.removeItem("plsurvey-v2");localStorage.setItem("plsurvey-done","1")}catch(e){}go(IDX("done"))};
+if(db&&uid){try{await db.collection("responses").doc(uid).set(rec);finish();return}catch(e){}}
+if(/^https:\/\/script\.google\.com\//.test(SCRIPT_URL)){try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});finish();return}catch(e){}}
+code=JSON.stringify(rec);go(IDX("done"))}
+view.addEventListener("change",e=>{const t=e.target;if(t.id==="agree"){agreed=t.checked;document.getElementById("go").disabled=!agreed;rail();save();return}
+const q=ALLQ.find(x=>x.c===t.name);if(!q)return;
+if(q.t==="multi"){let cur=[...document.querySelectorAll('input[name="'+q.c+'"]:checked')].map(x=>x.value);
+if(t.value==="none"&&t.checked)cur=["none"];else cur=cur.filter(v=>v!=="none");
+for(const x of document.querySelectorAll('input[name="'+q.c+'"]'))x.checked=cur.includes(x.value);ans[q.c]=cur}
+else ans[q.c]=t.value;
+document.getElementById("q-"+q.c)?.classList.remove("miss");save()});
+function onClick(e){const b=e.target.closest("button");if(!b||b.disabled)return;
+if(b.dataset.jump){go(+b.dataset.jump);return}
+const s=STEPS[step];
+if(b.id==="go"){if(s.k==="welcome"){if(agreed)go(1)}else if(s.k==="q"){if(!check())return;if(s.id==="SCR"&&!eligible()){go(IDX("out"));return}popId=s.id;go(step+1)}else if(s.k==="review")submit()}
+else if(b.id==="back")go(step-1);
+else if(b.id==="restart"){ans={};agreed=false;go(0)}
+else if(b.id==="cp"){const ta=document.getElementById("codebox");navigator.clipboard?.writeText(ta.value).then(()=>{b.textContent=tx("copied")},()=>{ta.select()})}
+else if(b.id==="csv"){const ta=document.getElementById("csvbox");ta.hidden=false;navigator.clipboard?.writeText(ta.value).then(()=>{b.textContent=tx("copied")},()=>{ta.select()})}}
+view.addEventListener("click",onClick);
+document.getElementById("rail").addEventListener("click",onClick);
+for(const b of document.querySelectorAll(".langs button"))b.addEventListener("click",()=>{lang=b.dataset.l;render()});
+function panelHTML(){return'<div class="panel" id="panel"><div class="small">'+(lang==="vi"?"Bảng điều khiển người nghiên cứu (chỉ chủ sở hữu thấy)":"Researcher panel (only the owner sees this)")+'</div><span class="num" id="pcount">…</span> <span>'+(lang==="vi"?"câu trả lời":"responses")+'</span><div class="nav"><span class="small" id="pnote"></span><button class="btn ghost" id="csv" type="button">'+(lang==="vi"?"Sao chép CSV":"Copy CSV")+'</button></div><textarea id="csvbox" hidden readonly></textarea></div>'}
+function fillPanel(){if(!panel)return;document.getElementById("pcount").textContent=panel.n;document.getElementById("csvbox").value=panel.csv;document.getElementById("pnote").textContent=(lang==="vi"?"Đạt câu kiểm tra: ":"Passed attention check: ")+panel.pass+"/"+panel.n}
+async function loadPanel(){
+const t=setTimeout(()=>{const n=document.getElementById("pnote");if(n)n.textContent=lang==="vi"?"Chưa tải được dữ liệu.":"Responses can't be reached yet."},10000);
+try{const snap=await db.collection("responses").get();clearTimeout(t);
+const cols=["id","submittedAt","lang","generation","attentionPass",...ALLQ.map(q=>q.c)];
+const cell=v=>{const x=Array.isArray(v)?v.join("|"):v==null?"":String(v);return/[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+const rows=snap.docs.map(d=>{const r=d.data()||{},a=r.answers||{};return[d.id,r.submittedAt,r.lang,r.generation,r.attentionPass,...ALLQ.map(q=>a[q.c])].map(cell).join(",")});
+panel={n:snap.size,pass:snap.docs.filter(d=>d.data()?.attentionPass).length,csv:[cols.join(","),...rows].join("\n")};
+if(STEPS[step].k==="welcome")fillPanel()}catch(e){clearTimeout(t)}}
+async function connect(){
+try{already=localStorage.getItem("plsurvey-done")==="1"}catch(e){}
+try{const c=window.claude;if(!c?.use){render();return}
+const [d,u]=await Promise.all([c.use("db"),c.use("user")]);db=d;
+if(u){uid=await u.id();owner=(await u.isOwner())??false}
+if(db&&uid){try{const r=await db.collection("responses").doc(uid).get();already=already||r.exists}catch(e){}}
+if(owner&&db)loadPanel();
+render()}catch(e){render()}}
+const start=d=>{let st=d&&d.ans?d:null;if(!st){try{st=JSON.parse(localStorage.getItem("plsurvey-v2")||"null")}catch(e){}}
+if(st){lang=st.lang||lang;step=STEPS[st.step]&&STEPS[st.step].k!=="done"?st.step:0;ans=st.ans||{};agreed=!!st.agreed}
+render();connect()};
+window.claude?.hot?.snapshot?.(()=>({lang,step,ans,agreed}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
